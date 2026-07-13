@@ -1,5 +1,6 @@
 import 'package:ariadesta/page/home_page.dart';
 import 'package:ariadesta/services/download_service.dart';
+import 'package:ariadesta/services/language_service.dart';
 import 'package:ariadesta/services/state_provider.dart';
 import 'package:ariadesta/services/theme_service.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => DownloadProvider()),
         ChangeNotifierProvider(create: (_) => AppState()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => LanguageProvider()),
       ],
       child: Consumer<ThemeProvider>(
         builder: (context, themeProvider, child) {

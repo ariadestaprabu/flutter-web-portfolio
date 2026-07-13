@@ -1,11 +1,14 @@
 import 'package:ariadesta/services/download_service.dart';
+import 'package:ariadesta/services/language_service.dart';
 import 'package:ariadesta/services/theme_service.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 PreferredSizeWidget customAppBar(BuildContext context, {required Function(String) onTapToSection}) {
   final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
+  final lang = context.watch<LanguageProvider>();
   Widget navButton(String label, String section) {
     return TextButton(
         onPressed: () => onTapToSection(section),
@@ -32,7 +35,7 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
               : null,
           title: ListTile(
             leading: ImageIcon(
-              const AssetImage('assets/logo/logo.png'),
+              const AssetImage('assets/logo/logo.webp'),
               color: Theme.of(context).colorScheme.primary,
               size: 30,
             ),
@@ -47,8 +50,19 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
                 themeProvider.toggleTheme();
               },
               icon: ImageIcon(AssetImage((themeProvider.themeMode == ThemeMode.light)
-                  ? 'assets/icons/ic_sun.png'
-                  : 'assets/icons/ic_moon.png')),
+                  ? 'assets/icons/ic_sun.webp'
+                  : 'assets/icons/ic_moon.webp')),
+              iconSize: 25,
+            ),
+            IconButton(
+              onPressed: () => lang.toggleLanguage(),
+              icon: Text(
+                lang.oppositeLocale.toUpperCase(),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
               iconSize: 25,
             ),
             const SizedBox(
@@ -60,7 +74,7 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
           leading: IconButton(
               icon: ImageIcon(
                 const AssetImage(
-                  'assets/logo/logo.png',
+                  'assets/logo/logo.webp',
                 ),
                 size: 40,
                 color: Theme.of(context).colorScheme.primary,
@@ -69,11 +83,11 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
           title: const Text("ADP", style: TextStyle(fontWeight: FontWeight.bold)),
           elevation: 4,
           actions: [
-            navButton("About", "about"),
-            navButton("Latest", "latest"),
-            navButton("Experience", "experience"),
-            navButton("Project", "project"),
-            navButton("Contact", "contact"),
+            navButton(AppTranslations.of(context, 'nav_about'), "about"),
+            navButton(AppTranslations.of(context, 'nav_latest'), "latest"),
+            navButton(AppTranslations.of(context, 'nav_experience'), "experience"),
+            navButton(AppTranslations.of(context, 'nav_project'), "project"),
+            navButton(AppTranslations.of(context, 'nav_contact'), "contact"),
             const SizedBox(
               width: 10,
             ),
@@ -82,9 +96,20 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
                 themeProvider.toggleTheme();
               },
               icon: ImageIcon(AssetImage((themeProvider.themeMode == ThemeMode.light)
-                  ? 'assets/icons/ic_sun.png'
-                  : 'assets/icons/ic_moon.png')),
+                  ? 'assets/icons/ic_sun.webp'
+                  : 'assets/icons/ic_moon.webp')),
               iconSize: 25,
+            ),
+            IconButton(
+              onPressed: () => lang.toggleLanguage(),
+              icon: Text(
+                lang.oppositeLocale.toUpperCase(),
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+              ),
             ),
             const SizedBox(
               width: 10,
@@ -96,7 +121,9 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
                       : () async {
                           await download.downloadCV(context);
                         },
-                  child: download.isLoading ? const Text('Loading ... ') : const Text('Download CV'));
+                  child: download.isLoading
+                      ? Text(AppTranslations.of(context, 'loading'))
+                      : Text(AppTranslations.of(context, 'download_cv')));
             }),
             const SizedBox(
               width: 30,

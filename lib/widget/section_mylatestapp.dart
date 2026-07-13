@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'package:ariadesta/page/latest_page.dart';
 import 'package:ariadesta/shared/shared_method.dart';
 import 'package:ariadesta/shared/shared_value.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -59,36 +61,45 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Text(
-            'My Latest App',
+            AppTranslations.of(context, 'section_latest_app'),
             style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
           const SizedBox(
             height: 10,
           ),
-          Container(
-            height: getH * 0.4,
-            width: getW * 0.7,
-            decoration: const BoxDecoration(
-                image: DecorationImage(
-              image: AssetImage('assets/images/img_bgapp.png'),
-              alignment: Alignment.bottomCenter,
-              fit: BoxFit.fitHeight,
-              filterQuality: FilterQuality.high,
-            )),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              controller: _scrollControllerMyLatestApp,
-              child: Row(
-                  children: List.generate(
-                      30,
-                      (index) => Padding(
-                            padding: const EdgeInsets.all(10),
-                            child: Image.asset(
-                              'assets/img_cuan/img_cuan${index + 1}.png',
-                              height: getH * 0.4,
-                              fit: BoxFit.fitHeight,
-                            ),
-                          ))),
+          InkWell(
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const LatestPage()),
+              );
+            },
+            borderRadius: BorderRadius.circular(12),
+            child: Container(
+              height: getH * 0.4,
+              width: getW * 0.7,
+              decoration: const BoxDecoration(
+                  image: DecorationImage(
+                image: AssetImage('assets/images/img_bgapp.webp'),
+                alignment: Alignment.bottomCenter,
+                fit: BoxFit.fitHeight,
+                filterQuality: FilterQuality.high,
+              )),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                controller: _scrollControllerMyLatestApp,
+                child: Row(
+                    children: List.generate(
+                        30,
+                        (index) => Padding(
+                              padding: const EdgeInsets.all(10),
+                              child: Image.asset(
+                                'assets/img_cuan/img_cuan${index + 1}.webp',
+                                height: getH * 0.4,
+                                fit: BoxFit.fitHeight,
+                              ),
+                            ))),
+              ),
             ),
           ),
           Container(
@@ -100,7 +111,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
     );
   }
 
-  Widget largeScreen(double getH, getW) {
+  Widget largeScreen(double getH, double getW) {
     return Container(
       margin: EdgeInsets.symmetric(vertical: getH * 0.05),
       width: getW,
@@ -108,7 +119,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           Text(
-            'My Latest App',
+            AppTranslations.of(context, 'section_latest_app'),
             style: Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
           const SizedBox(
@@ -118,12 +129,20 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              Container(
+              InkWell(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const LatestPage()),
+                );
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Container(
                 width: getW * 0.4,
                 height: getH * 0.7,
                 decoration: const BoxDecoration(
                     image: DecorationImage(
-                  image: AssetImage('assets/images/img_bgapp.png'),
+                  image: AssetImage('assets/images/img_bgapp.webp'),
                   fit: BoxFit.contain,
                   filterQuality: FilterQuality.high,
                 )),
@@ -151,7 +170,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
                             (index) => Padding(
                                   padding: const EdgeInsets.all(10),
                                   child: Image.asset(
-                                    'assets/img_cuan/img_cuan${index + 1}.png',
+                                    'assets/img_cuan/img_cuan${index + 1}.webp',
                                     height: getW * 0.3,
                                     fit: BoxFit.fitWidth,
                                   ),
@@ -159,6 +178,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
                   ),
                 ),
               ),
+            ),
               Container(padding: const EdgeInsets.all(10), width: getW * 0.4, child: descCuanItems()),
             ],
           ),
@@ -187,9 +207,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
                     Theme.of(context).textTheme.titleSmall!.copyWith(color: Theme.of(context).colorScheme.onSecondary),
               ),
             ),
-            const Text(
-              'Oct 2024 ~ Present',
-            ),
+            Text(AppTranslations.of(context, 'latest_date')),
           ],
         ),
         const SizedBox(
@@ -198,18 +216,18 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
         const SizedBox(
           height: 10,
         ),
-        Text(cuanDesc),
+        Text(AppTranslations.of(context, 'cuan_desc')),
         const SizedBox(
           height: 10,
         ),
-        Text(cuanTechDesc),
+        Text(AppTranslations.of(context, 'cuan_tech_desc')),
         const SizedBox(
           height: 10,
         ),
         const SizedBox(
           height: 10,
         ),
-        Text('Technology used :',
+        Text(AppTranslations.of(context, 'tech_used'),
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium!
@@ -224,12 +242,12 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
             runSpacing: 10,
             spacing: 10,
             children: [
-              featureText('Frontend', 'Flutter', cuanFlutterGithub),
-              featureText('Backend', 'Laravel', cuanLaravelGithub),
-              featureText('API Documentation', 'Postman Collection', cuanPostman),
-              featureText('Database', 'MySql', 'https://www.mysql.com/'),
-              featureText('Payment Gateway', 'Midtrans', 'https://midtrans.com/'),
-              featureText('Video Demo Apps', 'ariadestap.dev', instagram)
+              featureText(AppTranslations.of(context, 'tech_frontend'), 'Flutter', cuanFlutterGithub),
+              featureText(AppTranslations.of(context, 'tech_backend'), 'Laravel', cuanLaravelGithub),
+              featureText(AppTranslations.of(context, 'tech_api'), 'Postman Collection', cuanPostman),
+              featureText(AppTranslations.of(context, 'tech_database'), 'MySql', 'https://www.mysql.com/'),
+              featureText(AppTranslations.of(context, 'tech_payment'), 'Midtrans', 'https://midtrans.com/'),
+              featureText(AppTranslations.of(context, 'tech_video'), 'ariadestap.dev', instagram)
             ],
           ),
         ),
@@ -296,5 +314,4 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
     _scrollControllerMyLatestApp.dispose();
     super.dispose();
   }
-
 }

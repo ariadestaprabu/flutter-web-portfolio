@@ -1,6 +1,9 @@
 import 'package:ariadesta/model/model.dart';
+import 'package:ariadesta/services/language_service.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SectionExperience extends StatelessWidget {
   const SectionExperience({super.key});
@@ -10,7 +13,8 @@ class SectionExperience extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final getH = size.height;
     final getW = size.width;
-    List<ExperienceModel> listExperience = ExperienceModel.getListModel();
+    final locale = context.watch<LanguageProvider>().locale;
+    List<ExperienceModel> listExperience = ExperienceModel.getListModel(locale);
     return ResposiveLayout.isSmallScreen(context)
         ? Column(
             children: [
@@ -18,7 +22,7 @@ class SectionExperience extends StatelessWidget {
                 height: getH * 0.03,
               ),
               Text(
-                "Experience",
+                AppTranslations.of(context, 'section_experience'),
                 style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.primary),
               ),
               SizedBox(
@@ -42,7 +46,7 @@ class SectionExperience extends StatelessWidget {
                 height: getH * 0.05,
               ),
               Text(
-                "Experience",
+                AppTranslations.of(context, 'section_experience'),
                 style:
                     Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
               ),

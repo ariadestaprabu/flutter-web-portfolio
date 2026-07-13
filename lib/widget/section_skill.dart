@@ -1,5 +1,7 @@
 import 'package:ariadesta/model/model.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
+import 'package:ariadesta/page/skill_page.dart';
 import 'package:flutter/material.dart';
 
 class SectionSkill extends StatefulWidget {
@@ -35,7 +37,6 @@ class _SectionSkillState extends State<SectionSkill> {
           curve: Curves.linear,
         )
             .then((_) {
-          // Ubah arah scroll setelah mencapai ujung
           _isMaxScroll = !_isMaxScroll;
           _startAutoScroll();
         });
@@ -53,7 +54,7 @@ class _SectionSkillState extends State<SectionSkill> {
           height: getH * 0.03,
         ),
         Text(
-          'Skills',
+          AppTranslations.of(context, 'section_skills'),
           style: ResposiveLayout.isSmallScreen(context)
               ? Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.primary)
               : Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
@@ -61,16 +62,27 @@ class _SectionSkillState extends State<SectionSkill> {
         SizedBox(
           height: getH * 0.03,
         ),
-        const Text('The skills, tools and technologies I am really good at:'),
-        Container(
-          height: getH * 0.15,
-          margin: const EdgeInsets.symmetric(vertical: 10),
-          padding: EdgeInsets.symmetric(vertical: 10, horizontal: ResposiveLayout.isSmallScreen(context) ? 20 : 100),
-          child: SingleChildScrollView(
-            controller: _scrollControllerSkill,
-            scrollDirection: Axis.horizontal,
-            reverse: true,
-            child: Row(children: listSkill.map((data) => iconSkill(icUrl: data.imgUrl, label: data.label)).toList()),
+        Text(AppTranslations.of(context, 'skills_subtitle')),
+        InkWell(
+          onTap: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => SkillPage(skills: SkillModel.getUniqueList()),
+              ),
+            );
+          },
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            height: getH * 0.15,
+            margin: const EdgeInsets.symmetric(vertical: 10),
+            padding: EdgeInsets.symmetric(vertical: 10, horizontal: ResposiveLayout.isSmallScreen(context) ? 20 : 100),
+            child: SingleChildScrollView(
+              controller: _scrollControllerSkill,
+              scrollDirection: Axis.horizontal,
+              reverse: true,
+              child: Row(children: listSkill.map((data) => iconSkill(icUrl: data.imgUrl, label: data.label)).toList()),
+            ),
           ),
         ),
         SizedBox(

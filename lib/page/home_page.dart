@@ -1,6 +1,4 @@
 import 'package:ariadesta/animation/animation.dart';
-import 'package:ariadesta/services/state_provider.dart';
-import 'package:ariadesta/shared/shared_value.dart';
 import 'package:ariadesta/widget/section_about.dart';
 import 'package:ariadesta/widget/section_contact.dart';
 import 'package:ariadesta/widget/section_drawer.dart';
@@ -12,7 +10,6 @@ import 'package:ariadesta/widget/section_navbar.dart';
 import 'package:ariadesta/widget/section_project.dart';
 import 'package:ariadesta/widget/section_skill.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key});
@@ -50,49 +47,8 @@ class _MyHomePageState extends State<MyHomePage> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    _loadAllImages(context);
-  }
-
-  void _loadAllImages(BuildContext context) {
-    final appState = Provider.of<AppState>(context, listen: false);
-    int loadedImages = 0;
-    for (String path in listImagePaths) {
-      final image = Image.asset(path);
-      final ImageStream stream = image.image.resolve(const ImageConfiguration());
-
-      stream.addListener(
-        ImageStreamListener(
-          (info, _) {
-            loadedImages++;
-            if (loadedImages == listImagePaths.length) {
-              // Semua gambar selesai dimuat
-              appState.setLoading(false);
-            }
-          },
-          onError: (error, stackTrace) {
-            debugPrint('Error loading image: $path, $error');
-          },
-        ),
-      );
-    }
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Consumer<AppState>(builder: (context, appState, child) {
-      if (appState.isLoading) {
-        return Scaffold(
-          body: Center(child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: CircularProgressIndicator(
-              color: Theme.of(context).colorScheme.secondary,
-            ),
-          )),
-        );
-      }
-      return Scaffold(
+    return Scaffold(
           appBar: customAppBar(context, onTapToSection: scrollToSection),
           drawer: customDrawer(context, onTapToSection: scrollToSection),
           body: SingleChildScrollView(
@@ -135,7 +91,6 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
           ));
-    });
   }
 
   Widget linearSolid(double num) {

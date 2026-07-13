@@ -1,5 +1,5 @@
 import 'package:ariadesta/services/download_service.dart';
-import 'package:ariadesta/shared/shared_value.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -39,20 +39,23 @@ class SectionHero extends StatelessWidget {
                     top: 70,
                     child: Consumer<DownloadProvider>(builder: (context, download, child) {
                       return FilledButton(
-                          onPressed: download.isLoading ? null : () async {
-                            await download.downloadCV(context);
-                          } ,
-                          child: download.isLoading ? const Text('Loading ... ') : const Text('Download CV'));
+                          onPressed: download.isLoading
+                              ? null
+                              : () async {
+                                  await download.downloadCV(context);
+                                },
+                          child: download.isLoading
+                              ? Text(AppTranslations.of(context, 'loading'))
+                              : Text(AppTranslations.of(context, 'download_cv')));
                     }),
                   ),
                   Align(
                       alignment: Alignment.bottomRight,
                       child: Image.asset(
-                        'assets/images/img_profile.png',
+                        'assets/images/img_profile.webp',
                         width: getW * 0.4,
                         height: getH * 0.5,
                         alignment: Alignment.topLeft,
-                        // opacity: const AlwaysStoppedAnimation(0.2),
                         fit: BoxFit.cover,
                       )),
                   Align(
@@ -67,7 +70,7 @@ class SectionHero extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            "HI, I'm \nAria Desta ${'👋'}",
+                            AppTranslations.of(context, 'hero_title_small'),
                             style: Theme.of(context)
                                 .textTheme
                                 .displaySmall!
@@ -77,7 +80,7 @@ class SectionHero extends StatelessWidget {
                             height: 10,
                           ),
                           Text(
-                            description,
+                            AppTranslations.of(context, 'hero_description'),
                             textAlign: TextAlign.justify,
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
@@ -129,7 +132,7 @@ class SectionHero extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "HI, I'm Aria Desta ${'👋'}",
+                        AppTranslations.of(context, 'hero_title_large'),
                         style: Theme.of(context)
                             .textTheme
                             .displayMedium!
@@ -138,7 +141,7 @@ class SectionHero extends StatelessWidget {
                       Padding(
                         padding: const EdgeInsets.only(right: 30, top: 10),
                         child: Text(
-                          description,
+                          AppTranslations.of(context, 'hero_description'),
                           style: Theme.of(context).textTheme.bodyLarge,
                         ),
                       ),
@@ -165,11 +168,10 @@ class SectionHero extends StatelessWidget {
                     decoration: const BoxDecoration(
                       image: DecorationImage(
                         image: AssetImage(
-                          'assets/images/img_profile.png',
+                          'assets/images/img_profile.webp',
                         ),
                         alignment: Alignment.center,
                         fit: BoxFit.fitWidth,
-                        // opacity: themeProvider.themeMode == ThemeMode.light ? 0.9 : 0.8,
                         filterQuality: FilterQuality.high,
                       ),
                     )),

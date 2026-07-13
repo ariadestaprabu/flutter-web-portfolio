@@ -1,4 +1,4 @@
-import 'package:ariadesta/shared/shared_value.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +16,7 @@ class SectionAbout extends StatelessWidget {
               height: getH * 0.03,
             ),
             Text(
-              'About Me',
+              AppTranslations.of(context, 'section_about'),
               style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.primary),
             ),
             Container(
@@ -34,8 +34,8 @@ class SectionAbout extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Text(
-                  aboutMe,
+                child: Text(
+                  AppTranslations.of(context, 'about_me_text'),
                 ))
           ])
         : Column(
@@ -44,7 +44,7 @@ class SectionAbout extends StatelessWidget {
                 height: getH * 0.025,
               ),
               Text(
-                'About Me',
+                AppTranslations.of(context, 'section_about'),
                 style:
                     Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
               ),
@@ -77,17 +77,16 @@ class SectionAbout extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: Image.asset(
-                        'assets/logo/logo.png',
+                        'assets/logo/logo.webp',
                         fit: BoxFit.fitWidth,
                         color: Theme.of(context).colorScheme.onSecondary,
                       ),
                     ),
-                    const Expanded(
+                    Expanded(
                       child: SizedBox(
                           child: Text(
-                        aboutMe,
-                      )),
-                    ),
+                        AppTranslations.of(context, 'about_me_text'),
+                      ))),
                     const SizedBox(
                       width: 50,
                     )

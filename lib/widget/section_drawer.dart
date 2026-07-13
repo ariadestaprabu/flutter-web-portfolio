@@ -1,3 +1,4 @@
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 
@@ -26,16 +27,16 @@ Widget customDrawer(BuildContext context, {required Function(String) onTapToSect
                 decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primary,
                     borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12))),
-                child: Image.asset('assets/logo/logo.png',
+                child: Image.asset('assets/logo/logo.webp',
                     height: MediaQuery.of(context).size.height * 0.1,
                     fit: BoxFit.fitHeight,
                     color: Theme.of(context).colorScheme.onPrimary),
               ),
-              navButton("About", "about"),
-              navButton("Latest", "latest"),
-              navButton("Experience", "experience"),
-              navButton("Project", "project"),
-              navButton("Contact", "contact"),
+              navButton(AppTranslations.of(context, 'nav_about'), "about"),
+              navButton(AppTranslations.of(context, 'nav_latest'), "latest"),
+              navButton(AppTranslations.of(context, 'nav_experience'), "experience"),
+              navButton(AppTranslations.of(context, 'nav_project'), "project"),
+              navButton(AppTranslations.of(context, 'nav_contact'), "contact"),
             ],
           ),
         )

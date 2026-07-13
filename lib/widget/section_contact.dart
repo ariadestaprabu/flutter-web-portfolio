@@ -1,5 +1,6 @@
 import 'package:ariadesta/shared/shared_method.dart';
 import 'package:ariadesta/shared/shared_value.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -33,7 +34,6 @@ class _SectionContactState extends State<SectionContact> {
 
   Future<void> sendEmail() async {
     if (_formKey.currentState!.validate()) {
-      // Create email body with sender's email included
       final String emailBody = '\nFrom: ${_senderEmailController.text}\n${_messageController.text}';
 
       final Uri emailUri = Uri(
@@ -51,7 +51,6 @@ class _SectionContactState extends State<SectionContact> {
           setState(() {
             _isSuccess = true;
           });
-
         } else {
           throw 'Could not launch email client';
         }
@@ -120,7 +119,7 @@ class _SectionContactState extends State<SectionContact> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
-                hintText: 'Your Mail',
+                hintText: AppTranslations.of(context, 'email_hint'),
                 fillColor: Theme.of(context).hintColor),
           ),
           const SizedBox(
@@ -131,7 +130,7 @@ class _SectionContactState extends State<SectionContact> {
             decoration: InputDecoration(
                 contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), gapPadding: 10.0),
-                hintText: 'How I Can Help You',
+                hintText: AppTranslations.of(context, 'subject_hint'),
                 fillColor: Theme.of(context).hintColor),
           ),
           const SizedBox(
@@ -145,7 +144,7 @@ class _SectionContactState extends State<SectionContact> {
               decoration: InputDecoration(
                   contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), gapPadding: 10.0),
-                  hintText: 'Message',
+                  hintText: AppTranslations.of(context, 'message_hint'),
                   fillColor: Theme.of(context).hintColor),
             ),
           ),
@@ -157,7 +156,7 @@ class _SectionContactState extends State<SectionContact> {
               style:
                   FilledButton.styleFrom(fixedSize: Size(MediaQuery.of(context).size.width, 40), padding: const EdgeInsets.all(10)),
               child: Text(
-                'Send Message',
+                AppTranslations.of(context, 'send_btn'),
                 style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onPrimary),
               )),
         ],
@@ -175,7 +174,7 @@ class _SectionContactState extends State<SectionContact> {
         ),
         const SizedBox(height: 20),
         Text(
-          "Message Sent Successfully!",
+          AppTranslations.of(context, 'success_title'),
           style: Theme.of(context).textTheme.titleSmall!.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Theme.of(context).colorScheme.secondary,
@@ -183,7 +182,7 @@ class _SectionContactState extends State<SectionContact> {
         ),
         const SizedBox(height: 10),
         Text(
-          "Thank you for contacting us. We'll get back to you soon.",
+          AppTranslations.of(context, 'success_desc'),
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
@@ -195,7 +194,7 @@ class _SectionContactState extends State<SectionContact> {
             padding: const EdgeInsets.all(10),
           ),
           icon: const Icon(Icons.refresh),
-          label: const Text('Send Another Message'),
+          label: Text(AppTranslations.of(context, 'send_another')),
         ),
       ],
     );
@@ -209,14 +208,14 @@ class _SectionContactState extends State<SectionContact> {
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           Text(
-            "Contact Us",
+            AppTranslations.of(context, 'section_contact'),
             style: Theme.of(context)
                 .textTheme
                 .titleMedium!
                 .copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
           ),
           Text(
-            "Let's talk about your project",
+            AppTranslations.of(context, 'contact_subtitle'),
             style: isSmallScreen? Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.primary,fontSize: 35)
             : Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
           ),
@@ -228,11 +227,11 @@ class _SectionContactState extends State<SectionContact> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              iconUrl(github, 'assets/icons/ic_gith.png'),
-              iconUrl(linkedin, 'assets/icons/ic_linkedin.png'),
-              iconUrl(instagram, 'assets/icons/ic_instagram.png'),
-              iconUrl(whatsapp, 'assets/icons/ic_whatsapp.png'),
-              iconUrl(telegram, 'assets/icons/ic_telegram.png'),
+              iconUrl(github, 'assets/icons/ic_gith.webp'),
+              iconUrl(linkedin, 'assets/icons/ic_linkedin.webp'),
+              iconUrl(instagram, 'assets/icons/ic_instagram.webp'),
+              iconUrl(whatsapp, 'assets/icons/ic_whatsapp.webp'),
+              iconUrl(telegram, 'assets/icons/ic_telegram.webp'),
               const SizedBox(
                 height: 10,
               )

@@ -1,7 +1,10 @@
 import 'package:ariadesta/model/model.dart';
+import 'package:ariadesta/services/language_service.dart';
 import 'package:ariadesta/shared/shared_method.dart';
+import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SectionProject extends StatelessWidget {
   const SectionProject({super.key});
@@ -11,7 +14,8 @@ class SectionProject extends StatelessWidget {
     final size = MediaQuery.of(context).size;
     final getH = size.height;
     final getW = size.width;
-    List<ProjectModel> listProject = ProjectModel.getListModel();
+    final locale = context.watch<LanguageProvider>().locale;
+    List<ProjectModel> listProject = ProjectModel.getListModel(locale);
     return ResposiveLayout.isSmallScreen(context)
         ? Column(
             children: [
@@ -19,7 +23,7 @@ class SectionProject extends StatelessWidget {
                 height: getH * 0.03,
               ),
               Text(
-                "Project",
+                AppTranslations.of(context, 'section_project'),
                 style: Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.primary),
               ),
               SizedBox(
@@ -48,7 +52,7 @@ class SectionProject extends StatelessWidget {
                 height: 10,
               ),
               Text(
-                "Project",
+                AppTranslations.of(context, 'section_project'),
                 style:
                     Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
               ),

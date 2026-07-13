@@ -1,3 +1,4 @@
+import 'package:ariadesta/shared/translations.dart';
 import 'package:flutter/material.dart';
 
 class SectionFooter extends StatelessWidget {
@@ -16,12 +17,12 @@ class SectionFooter extends StatelessWidget {
             const SizedBox(
               height: 8,
             ),
-            Text('© ${DateTime.now().year}. All rights reserved.',),
+            Text('© ${DateTime.now().year}. ${AppTranslations.of(context, 'footer_rights')}'),
             const SizedBox(
               height: 8,
             ),
             Text(
-              'Crafted with 🔥 and Flutter',
+              AppTranslations.of(context, 'footer_crafted'),
               style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).hintColor),
             ),
             const SizedBox(
