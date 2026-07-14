@@ -55,7 +55,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
 
   Widget smallScreen(double getH, getW) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: getH * 0.03, horizontal: getW * 0.03),
+      margin: EdgeInsets.symmetric(vertical: ResposiveLayout.isSmallScreen(context) ? getH * 0.01 : getH * 0.03, horizontal: ResposiveLayout.isSmallScreen(context) ? getW * 0.01 : getW * 0.03),
       width: getW,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -25,8 +25,21 @@ class MyApp extends StatelessWidget {
           return MaterialApp(
             title: 'Aria Desta Prabu',
             debugShowCheckedModeBanner: false,
-            theme: ThemeData.light(useMaterial3: true),
-            darkTheme: ThemeData.dark(useMaterial3: true),
+            theme: ThemeData.light(
+              useMaterial3: true,
+            ).copyWith(
+              primaryColor: const Color(0xFF83D2E5),
+              colorScheme: const ColorScheme.light(
+                primary: Color(0xFF83D2E5),
+              ),
+            ),
+            darkTheme: ThemeData.dark(useMaterial3: true).copyWith(
+              primaryColor: const Color(0xFF83D2E5),
+              colorScheme: const ColorScheme.dark(
+                primary: Color(0xFF83D2E5),
+                secondary: Color(0xFFB2CBD2),
+              )
+            ),
             themeMode: themeProvider.themeMode,
             home: const MyHomePage(),
           );

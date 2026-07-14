@@ -33,7 +33,7 @@ class _CustomAnimationState extends State<CustomAnimation>
       end: const Offset(0.0, 0.0),   // Berakhir di posisi asal (x: 0.0)
     ).animate(CurvedAnimation(
       parent: _controller,
-      curve: Curves.easeOut,
+      curve: Curves.easeInOut,
     ));
 
     // Mulai animasi setelah widget dimuat

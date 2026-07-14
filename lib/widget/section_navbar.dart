@@ -102,13 +102,23 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
             ),
             IconButton(
               onPressed: () => lang.toggleLanguage(),
-              icon: Text(
-                lang.oppositeLocale.toUpperCase(),
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
+              icon: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.language, color: Theme.of(context).colorScheme.primary),
+                  const
+                  SizedBox(
+                    width: 2,
+                  ),
+                  Text(
+                    lang.oppositeLocale.toUpperCase(),
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 16,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(

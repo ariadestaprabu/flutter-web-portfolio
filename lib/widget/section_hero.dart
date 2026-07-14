@@ -22,7 +22,7 @@ class SectionHero extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).colorScheme.shadow.withOpacity(0.2),
+                  color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.2),
                   spreadRadius: 0.1,
                   blurRadius: 10,
                   offset: const Offset(2, 10),
@@ -52,7 +52,7 @@ class SectionHero extends StatelessWidget {
                   Align(
                       alignment: Alignment.bottomRight,
                       child: Image.asset(
-                        'assets/images/img_profile.webp',
+                        'assets/images/img_profile.png',
                         width: getW * 0.4,
                         height: getH * 0.5,
                         alignment: Alignment.topLeft,
@@ -64,7 +64,7 @@ class SectionHero extends StatelessWidget {
                       padding: const EdgeInsets.all(15),
                       margin: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor.withOpacity(0.5), borderRadius: BorderRadius.circular(5)),
+                          color: Theme.of(context).cardColor.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(5)),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -113,7 +113,7 @@ class SectionHero extends StatelessWidget {
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
-                  color: Theme.of(context).colorScheme.shadow.withOpacity(0.2),
+                  color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.2),
                   spreadRadius: 0.1,
                   blurRadius: 10,
                   offset: const Offset(20, 15),
@@ -168,7 +168,7 @@ class SectionHero extends StatelessWidget {
                     decoration: const BoxDecoration(
                       image: DecorationImage(
                         image: AssetImage(
-                          'assets/images/img_profile.webp',
+                          'assets/images/img_profile.png',
                         ),
                         alignment: Alignment.center,
                         fit: BoxFit.fitWidth,

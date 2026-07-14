@@ -1,3 +1,4 @@
+import 'package:ariadesta/animation/animation.dart';
 import 'package:ariadesta/model/model.dart';
 import 'package:ariadesta/widget/section_navbar.dart';
 import 'package:ariadesta/widget/section_drawer.dart';
@@ -11,7 +12,7 @@ class SkillPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final crossAxisCount = screenWidth < 600 ? 2 : (screenWidth < 1000 ? 3 : 6);
+    final crossAxisCount = screenWidth < 600 ? 2 : (screenWidth < 1000 ? 3 : 5);
 
     return Scaffold(
       appBar: customAppBar(
@@ -34,36 +35,39 @@ class SkillPage extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             final skill = skills[index];
-            return Card(
-              elevation: 2,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Image.asset(
-                      'assets/icons/${skill.imgUrl}',
-                      height: 48,
-                      fit: BoxFit.contain,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      skill.label,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.bold,
+            return CustomAnimation(
+              delay: Duration(milliseconds: 300 +  index * 100),
+              child: Card(
+                elevation: 2,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Image.asset(
+                        'assets/icons/${skill.imgUrl}',
+                        height: 48,
+                        fit: BoxFit.contain,
                       ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      skill.description,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.bodySmall,
-                      overflow: TextOverflow.ellipsis,
-                      maxLines: 3,
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(
+                        skill.label,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        skill.description,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 3,
+                      ),
+                    ],
+                  ),
                 ),
               ),
             );
