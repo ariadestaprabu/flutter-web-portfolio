@@ -5,7 +5,14 @@ import 'package:ariadesta/widget/section_drawer.dart';
 import 'package:flutter/material.dart';
 
 class LatestPage extends StatelessWidget {
-  const LatestPage({super.key});
+  final String imagePrefix;
+  final String imageExt;
+
+  const LatestPage({
+    super.key,
+    this.imagePrefix = 'img_cuan',
+    this.imageExt = 'webp',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +43,7 @@ class LatestPage extends StatelessWidget {
                   children: List.generate(
                     30,
                     (index) => CustomAnimation(
-                      delay: Duration(milliseconds: 300 + index * 100),
+                      delay: Duration(milliseconds: 500 + index * 100),
                       child: GestureDetector(
                         onTap: () {
                           Navigator.push(
@@ -45,7 +52,7 @@ class LatestPage extends StatelessWidget {
                               builder: (_) => ImageViewer(
                                 initialIndex: index,
                                 totalImages: 30,
-                                imagePathBuilder: (i) => 'assets/img_cuan/img_cuan${i + 1}.webp',
+                                imagePathBuilder: (i) => 'assets/$imagePrefix/$imagePrefix${i + 1}.$imageExt',
                               ),
                             ),
                           );
@@ -55,7 +62,7 @@ class LatestPage extends StatelessWidget {
                           child: SizedBox(
                             width: imageWidth,
                             child: Image.asset(
-                              'assets/img_cuan/img_cuan${index + 1}.webp',
+                              'assets/$imagePrefix/$imagePrefix${index + 1}.$imageExt',
                               fit: BoxFit.fitWidth,
                             ),
                           ),

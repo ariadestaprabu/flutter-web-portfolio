@@ -26,7 +26,7 @@ class SectionFooter extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).hintColor),
             ),
             const SizedBox(
-              height: 8,
+              height: 30,
             ),
           ],
         ),

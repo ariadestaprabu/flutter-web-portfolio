@@ -48,6 +48,14 @@ class AppTranslations {
       'cuan_tech_desc':
           "This project was built using Flutter! 🌟 With a simple interface and smooth animations, it offers a seamless and interactive user experience. 💫 Built using the BLoC pattern for efficient data handling and responsiveness 🛠️, along with API integration to enhance functionality. Authentication is powered by JWT for secure access and data protection 🔐, and Midtrans integration ensures a secure transaction process. 💳🔒",
 
+      // Latest Project
+      'section_latest_project': 'My Latest Project',
+      'nusatic_date': 'Jan 2025 ~ Present',
+      'nusatic_desc':
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      'nusatic_tech_desc':
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+
       // Contact
       'contact_subtitle': "Let's talk about your project",
       'email_hint': 'Your Mail',
@@ -158,6 +166,14 @@ class AppTranslations {
           "Cuan adalah aplikasi dompet digital 💳 yang menawarkan berbagai layanan keuangan, termasuk pembayaran elektronik 💸, transfer uang 🔄, isi ulang pulsa 📱, pembayaran tagihan 🧾, dan transaksi QRIS untuk kebutuhan offline 🛒. Dirancang untuk menyederhanakan aktivitas keuangan, Cuan memastikan transaksi yang aman 🔒 melalui teknologi enkripsi canggih.",
       'cuan_tech_desc':
           "Proyek ini dibangun menggunakan Flutter! 🌟 Dengan antarmuka sederhana dan animasi yang halus, ia menawarkan pengalaman pengguna yang mulus dan interaktif. 💫 Dibangun menggunakan pola BLoC untuk penanganan data yang efisien dan responsivitas 🛠️, serta integrasi API untuk meningkatkan fungsionalitas. Autentikasi didukung oleh JWT untuk akses aman dan perlindungan data 🔐, dan integrasi Midtrans memastikan proses transaksi yang aman. 💳🔒",
+
+      // Latest Project
+      'section_latest_project': 'Proyek Terbaru Saya',
+      'nusatic_date': 'Jan 2025 ~ Sekarang',
+      'nusatic_desc':
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+      'nusatic_tech_desc':
+          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
 
       // Contact
       'contact_subtitle': 'Mari bicarakan proyek Anda',

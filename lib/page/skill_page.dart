@@ -36,7 +36,7 @@ class SkillPage extends StatelessWidget {
           itemBuilder: (context, index) {
             final skill = skills[index];
             return CustomAnimation(
-              delay: Duration(milliseconds: 300 +  index * 100),
+              delay: Duration(milliseconds: 500 +  index * 100),
               child: Card(
                 elevation: 2,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

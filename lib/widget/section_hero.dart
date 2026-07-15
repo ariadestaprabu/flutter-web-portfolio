@@ -36,7 +36,7 @@ class SectionHero extends StatelessWidget {
                 children: [
                   Positioned(
                     left: 40,
-                    top: 70,
+                    top: 10,
                     child: Consumer<DownloadProvider>(builder: (context, download, child) {
                       return FilledButton(
                           onPressed: download.isLoading
@@ -64,7 +64,8 @@ class SectionHero extends StatelessWidget {
                       padding: const EdgeInsets.all(15),
                       margin: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(5)),
+                          color: Theme.of(context).cardColor.withValues(alpha: 0.5),
+                          borderRadius: BorderRadius.circular(5)),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,6 +111,16 @@ class SectionHero extends StatelessWidget {
             margin: EdgeInsets.symmetric(vertical: getH * 0.14, horizontal: getW * 0.03),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
+              gradient: LinearGradient(
+                colors: [
+                  Theme.of(context).brightness == Brightness.dark
+                      ? Theme.of(context).colorScheme.onSecondary
+                      : Theme.of(context).colorScheme.secondary,
+                  Theme.of(context).cardColor,
+                ],
+                begin: Alignment.topRight,
+                end: Alignment.bottomLeft,
+              ),
               borderRadius: BorderRadius.circular(30),
               boxShadow: [
                 BoxShadow(
@@ -121,60 +132,65 @@ class SectionHero extends StatelessWidget {
               ],
             ),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SizedBox(
-                  width: getW * 0.55,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        AppTranslations.of(context, 'hero_title_large'),
-                        style: Theme.of(context)
-                            .textTheme
-                            .displayMedium!
-                            .copyWith(color: Theme.of(context).colorScheme.primary),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(right: 30, top: 10),
-                        child: Text(
-                          AppTranslations.of(context, 'hero_description'),
-                          style: Theme.of(context).textTheme.bodyLarge,
+                Expanded(
+                  flex: 55,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          AppTranslations.of(context, 'hero_title_large'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayMedium!
+                              .copyWith(color: Theme.of(context).colorScheme.primary),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      LinearProgressIndicator(
-                        valueColor: AlwaysStoppedAnimation(
-                          Theme.of(context).colorScheme.primary,
+                        Padding(
+                          padding: const EdgeInsets.only(right: 30, top: 10),
+                          child: Text(
+                            AppTranslations.of(context, 'hero_description'),
+                            style: Theme.of(context).textTheme.bodyLarge,
+                          ),
                         ),
-                        value: 0.1,
-                        minHeight: 2,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                    ],
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        LinearProgressIndicator(
+                          valueColor: AlwaysStoppedAnimation(
+                            Theme.of(context).colorScheme.primary,
+                          ),
+                          value: 0.1,
+                          minHeight: 2,
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                Container(
-                    height: getH * 0.6,
-                    width: getH * 0.4,
-                    alignment: Alignment.bottomCenter,
-                    decoration: const BoxDecoration(
-                      image: DecorationImage(
-                        image: AssetImage(
-                          'assets/images/img_profile.png',
+                const SizedBox(width: 10),
+                Expanded(
+                  flex: 40,
+                  child: Container(
+                      height: getH * 0.6,
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(
+                            'assets/images/img_profile.png',
+                          ),
+                          opacity: 0.7,
+                          alignment: Alignment.bottomRight,
+                          fit: BoxFit.fitHeight,
+                          filterQuality: FilterQuality.high,
                         ),
-                        alignment: Alignment.center,
-                        fit: BoxFit.fitWidth,
-                        filterQuality: FilterQuality.high,
-                      ),
-                    )),
+                      )),
+                ),
               ],
             ),
           );

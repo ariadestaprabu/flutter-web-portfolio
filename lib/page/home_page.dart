@@ -6,6 +6,7 @@ import 'package:ariadesta/widget/section_experience.dart';
 import 'package:ariadesta/widget/section_footer.dart';
 import 'package:ariadesta/widget/section_hero.dart';
 import 'package:ariadesta/widget/section_mylatestapp.dart';
+import 'package:ariadesta/widget/section_mylatestproject.dart';
 import 'package:ariadesta/widget/section_navbar.dart';
 import 'package:ariadesta/widget/section_project.dart';
 import 'package:ariadesta/widget/section_skill.dart';
@@ -21,6 +22,7 @@ class MyHomePage extends StatefulWidget {
 final sectionKeyHero = GlobalKey();
 final sectionKeyAbout = GlobalKey();
 final sectionKeyLatest = GlobalKey();
+final sectionKeyLatestProject = GlobalKey();
 final sectionKeyExperience = GlobalKey();
 final sectionKeyProject = GlobalKey();
 final sectionKeyContact = GlobalKey();
@@ -29,6 +31,7 @@ final Map<String, GlobalKey> sectionKeys = {
   'hero': sectionKeyHero,
   'about': sectionKeyAbout,
   'latest': sectionKeyLatest,
+  'latestproject': sectionKeyLatestProject,
   'experience': sectionKeyExperience,
   'project': sectionKeyProject,
   'contact': sectionKeyContact,
@@ -49,48 +52,51 @@ class _MyHomePageState extends State<MyHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-          appBar: customAppBar(context, onTapToSection: scrollToSection),
-          drawer: customDrawer(context, onTapToSection: scrollToSection),
-          body: SingleChildScrollView(
-            child: CustomAnimation(
-              delay: const Duration(milliseconds: 1500),
-              child: Column(
-                children: [
-                  SectionHero(
-                    key: sectionKeyHero,
-                  ),
-                  linearSolid(50),
-                  Column(
-                    key: sectionKeyAbout,
-                    children: [
-                      const SectionAbout(),
-                      linearSolid(50),
-                      const SectionSkill(),
-                    ],
-                  ),
-                  linearSolid(50),
-                  SectionMyLatestApp(
-                    key: sectionKeyLatest,
-                  ),
-                  linearSolid(50),
-                  SectionExperience(
-                    key: sectionKeyExperience,
-                  ),
-                  linearSolid(50),
-                  SectionProject(
-                    key: sectionKeyProject,
-                  ),
-                  linearSolid(50),
-                  SectionContact(
-                    key: sectionKeyContact,
-                  ),
-                  linearSolid(50),
-                  const SectionFooter(
-                  )
-                ],
-              ),
+        appBar: customAppBar(context, onTapToSection: scrollToSection),
+        drawer: customDrawer(context, onTapToSection: scrollToSection),
+        body: SingleChildScrollView(
+          child: CustomAnimation(
+            delay: const Duration(milliseconds: 1500),
+            child: Column(
+              children: [
+                SectionHero(
+                  key: sectionKeyHero,
+                ),
+                linearSolid(50),
+                Column(
+                  key: sectionKeyAbout,
+                  children: [
+                    const SectionAbout(),
+                    linearSolid(50),
+                    const SectionSkill(),
+                  ],
+                ),
+                linearSolid(50),
+                SectionMyLatestProject(
+                  key: sectionKeyLatest,
+                ),
+                linearSolid(50),
+                const SectionMyLatestApp(
+                  // key: sectionKeyLatest,
+                ),
+                linearSolid(50),
+                SectionExperience(
+                  key: sectionKeyExperience,
+                ),
+                linearSolid(50),
+                SectionProject(
+                  key: sectionKeyProject,
+                ),
+                linearSolid(50),
+                SectionContact(
+                  key: sectionKeyContact,
+                ),
+                linearSolid(50),
+                const SectionFooter()
+              ],
             ),
-          ));
+          ),
+        ));
   }
 
   Widget linearSolid(double num) {
