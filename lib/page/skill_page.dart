@@ -1,18 +1,20 @@
 import 'package:ariadesta/animation/animation.dart';
 import 'package:ariadesta/model/model.dart';
+import 'package:ariadesta/services/language_service.dart';
 import 'package:ariadesta/widget/section_navbar.dart';
 import 'package:ariadesta/widget/section_drawer.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SkillPage extends StatelessWidget {
-  final List<SkillModel> skills;
-
-  const SkillPage({super.key, required this.skills});
+  const SkillPage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.watch<LanguageProvider>().locale;
+    final skills = SkillModel.getUniqueList(locale);
     final screenWidth = MediaQuery.of(context).size.width;
-    final crossAxisCount = screenWidth < 600 ? 2 : (screenWidth < 1000 ? 3 : 5);
+    final crossAxisCount = screenWidth < 600 ? 2 : (screenWidth < 1000 ? 3 : 6);
 
     return Scaffold(
       appBar: customAppBar(

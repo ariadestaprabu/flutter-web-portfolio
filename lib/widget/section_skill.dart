@@ -1,8 +1,10 @@
 import 'package:ariadesta/model/model.dart';
+import 'package:ariadesta/services/language_service.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:ariadesta/page/skill_page.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class SectionSkill extends StatefulWidget {
   const SectionSkill({super.key});
@@ -13,7 +15,6 @@ class SectionSkill extends StatefulWidget {
 
 class _SectionSkillState extends State<SectionSkill> {
   final ScrollController _scrollControllerSkill = ScrollController();
-  final List<SkillModel> listSkill = SkillModel.getListModel();
 
   bool _isMaxScroll = false;
 
@@ -46,6 +47,8 @@ class _SectionSkillState extends State<SectionSkill> {
 
   @override
   Widget build(BuildContext context) {
+    final locale = context.watch<LanguageProvider>().locale;
+    final listSkill = SkillModel.getListModel(locale);
     final screenSize = MediaQuery.of(context).size;
     final getH = screenSize.height;
     return Column(
@@ -68,7 +71,7 @@ class _SectionSkillState extends State<SectionSkill> {
             Navigator.push(
               context,
               MaterialPageRoute(
-                builder: (_) => SkillPage(skills: SkillModel.getUniqueList()),
+                builder: (_) => const SkillPage(),
               ),
             );
           },

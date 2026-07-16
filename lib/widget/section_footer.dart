@@ -15,7 +15,7 @@ class SectionFooter extends StatelessWidget {
         child: Column(
           children: [
             const SizedBox(
-              height: 8,
+              height: 24,
             ),
             Text('© ${DateTime.now().year}. ${AppTranslations.of(context, 'footer_rights')}'),
             const SizedBox(
@@ -26,7 +26,7 @@ class SectionFooter extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall!.copyWith(color: Theme.of(context).hintColor),
             ),
             const SizedBox(
-              height: 30,
+              height: 24,
             ),
           ],
         ),

@@ -1,8 +1,8 @@
 import 'package:ariadesta/page/home_page.dart';
 import 'package:ariadesta/services/download_service.dart';
 import 'package:ariadesta/services/language_service.dart';
-import 'package:ariadesta/services/state_provider.dart';
 import 'package:ariadesta/services/theme_service.dart';
+import 'package:ariadesta/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +16,6 @@ class MyApp extends StatelessWidget {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => DownloadProvider()),
-        ChangeNotifierProvider(create: (_) => AppState()),
         ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => LanguageProvider()),
       ],
@@ -25,17 +24,8 @@ class MyApp extends StatelessWidget {
           return MaterialApp(
             title: 'Aria Desta Prabu',
             debugShowCheckedModeBanner: false,
-            theme: ThemeData(
-              useMaterial3: true,
-              colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF83D2E5)),
-            ),
-            darkTheme: ThemeData(
-              useMaterial3: true,
-              colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFF83D2E5),
-                brightness: Brightness.dark,
-              ),
-            ),
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
             themeMode: themeProvider.themeMode,
             home: const MyHomePage(),
           );

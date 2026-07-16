@@ -43,21 +43,22 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
             title: const Text("ADP", style: TextStyle(fontWeight: FontWeight.bold)),
           ),
           elevation: 4,
-          centerTitle: true,
+          centerTitle: false,
           actions: [
             IconButton(
               onPressed: () {
                 themeProvider.toggleTheme();
               },
               icon: ImageIcon(AssetImage((themeProvider.themeMode == ThemeMode.light)
-                  ? 'assets/icons/ic_sun.webp'
-                  : 'assets/icons/ic_moon.webp')),
-              iconSize: 25,
+                  ? 'assets/icons/ic_moon.webp'
+                  : 'assets/icons/ic_sun.webp',
+                  )),
+              iconSize: 30,
             ),
             IconButton(
               onPressed: () => lang.toggleLanguage(),
               icon: Text(
-                lang.oppositeLocale.toUpperCase(),
+                ' ${lang.oppositeLocale.toUpperCase()}',
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
                   color: Theme.of(context).colorScheme.primary,
@@ -82,6 +83,7 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
               onPressed: () => onTapToSection('hero')),
           title: const Text("ADP", style: TextStyle(fontWeight: FontWeight.bold)),
           elevation: 4,
+          centerTitle: false,
           actions: [
             navButton(AppTranslations.of(context, 'nav_about'), "about"),
             navButton(AppTranslations.of(context, 'nav_latest'), "latest"),
@@ -96,9 +98,9 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
                 themeProvider.toggleTheme();
               },
               icon: ImageIcon(AssetImage((themeProvider.themeMode == ThemeMode.light)
-                  ? 'assets/icons/ic_sun.webp'
-                  : 'assets/icons/ic_moon.webp')),
-              iconSize: 25,
+                  ? 'assets/icons/ic_moon.webp'
+                  : 'assets/icons/ic_sun.webp')),
+              iconSize: 30,
             ),
             IconButton(
               onPressed: () => lang.toggleLanguage(),
@@ -106,8 +108,7 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(Icons.language, color: Theme.of(context).colorScheme.primary),
-                  const
-                  SizedBox(
+                  const SizedBox(
                     width: 2,
                   ),
                   Text(

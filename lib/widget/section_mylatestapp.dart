@@ -55,7 +55,9 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
 
   Widget smallScreen(double getH, getW) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: ResposiveLayout.isSmallScreen(context) ? getH * 0.01 : getH * 0.03, horizontal: ResposiveLayout.isSmallScreen(context) ? getW * 0.01 : getW * 0.03),
+      margin: EdgeInsets.symmetric(
+          vertical: ResposiveLayout.isSmallScreen(context) ? getH * 0.01 : getH * 0.03,
+          horizontal: ResposiveLayout.isSmallScreen(context) ? getW * 0.01 : getW * 0.03),
       width: getW,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -130,55 +132,55 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LatestPage()),
-                );
-              },
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                width: getW * 0.4,
-                height: getH * 0.7,
-                decoration: const BoxDecoration(
-                    image: DecorationImage(
-                  image: AssetImage('assets/images/img_bgapp.webp'),
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.high,
-                )),
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return LinearGradient(
-                      colors: [
-                        Theme.of(context).colorScheme.shadow,
-                        Colors.transparent,
-                        Colors.transparent,
-                        Theme.of(context).colorScheme.shadow
-                      ],
-                      stops: const [0.0, 0.1, 0.9, 1.0],
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ).createShader(bounds);
-                  },
-                  blendMode: BlendMode.dstOut,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    controller: _scrollControllerMyLatestApp,
-                    child: Row(
-                        children: List.generate(
-                            30,
-                            (index) => Padding(
-                                  padding: const EdgeInsets.all(10),
-                                  child: Image.asset(
-                                    'assets/img_cuan/img_cuan${index + 1}.webp',
-                                    height: getW * 0.3,
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                ))),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const LatestPage()),
+                  );
+                },
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  width: getW * 0.4,
+                  height: getH * 0.7,
+                  decoration: const BoxDecoration(
+                      image: DecorationImage(
+                    image: AssetImage('assets/images/img_bgapp.webp'),
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                  )),
+                  child: ShaderMask(
+                    shaderCallback: (Rect bounds) {
+                      return LinearGradient(
+                        colors: [
+                          Theme.of(context).colorScheme.shadow,
+                          Colors.transparent,
+                          Colors.transparent,
+                          Theme.of(context).colorScheme.shadow
+                        ],
+                        stops: const [0.0, 0.1, 0.9, 1.0],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                      ).createShader(bounds);
+                    },
+                    blendMode: BlendMode.dstOut,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      controller: _scrollControllerMyLatestApp,
+                      child: Row(
+                          children: List.generate(
+                              30,
+                              (index) => Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: Image.asset(
+                                      'assets/img_cuan/img_cuan${index + 1}.webp',
+                                      height: getW * 0.3,
+                                      fit: BoxFit.fitWidth,
+                                    ),
+                                  ))),
+                    ),
                   ),
                 ),
               ),
-            ),
               Container(padding: const EdgeInsets.all(10), width: getW * 0.4, child: descCuanItems()),
             ],
           ),

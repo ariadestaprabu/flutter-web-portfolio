@@ -117,6 +117,7 @@ class SectionHero extends StatelessWidget {
                       ? Theme.of(context).colorScheme.onSecondary
                       : Theme.of(context).colorScheme.secondary,
                   Theme.of(context).cardColor,
+                  Theme.of(context).cardColor,
                 ],
                 begin: Alignment.topRight,
                 end: Alignment.bottomLeft,
@@ -177,19 +178,22 @@ class SectionHero extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   flex: 40,
-                  child: Container(
-                      height: getH * 0.6,
-                      decoration: const BoxDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(
-                            'assets/images/img_profile.png',
+                  child: Align(
+                    alignment: Alignment.bottomRight,
+                    child: Container(
+                        height: getH * 0.5,
+                        decoration: const BoxDecoration(
+                          image: DecorationImage(
+                            image: AssetImage(
+                              'assets/images/img_profile.png',
+                            ),
+                            opacity: 0.8,
+                            alignment: Alignment.bottomRight,
+                            fit: BoxFit.fitHeight,
+                            filterQuality: FilterQuality.high,
                           ),
-                          opacity: 0.7,
-                          alignment: Alignment.bottomRight,
-                          fit: BoxFit.fitHeight,
-                          filterQuality: FilterQuality.high,
-                        ),
-                      )),
+                        )),
+                  ),
                 ),
               ],
             ),

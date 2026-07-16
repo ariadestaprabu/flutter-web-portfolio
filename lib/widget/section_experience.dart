@@ -75,8 +75,8 @@ class SectionExperience extends StatelessWidget {
       margin: EdgeInsets.all(getW * 0.03),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.2),
-        border: Border.all(color: Theme.of(context).hintColor.withOpacity(0.2), width: 1),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.2),
+        border: Border.all(color: Theme.of(context).hintColor.withValues(alpha: 0.2), width: 1),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Column(
@@ -115,7 +115,7 @@ class SectionExperience extends StatelessWidget {
                 Column(
                   children: data.listPoin
                       .map((text) => Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Text(
                                 '•',
@@ -153,8 +153,8 @@ class SectionExperience extends StatelessWidget {
       margin: EdgeInsets.only(top: getH * 0.03),
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.2),
-        border: Border.all(color: Theme.of(context).hintColor.withOpacity(0.2), width: 1),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.2),
+        border: Border.all(color: Theme.of(context).hintColor.withValues(alpha: 0.2), width: 1),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
@@ -177,7 +177,7 @@ class SectionExperience extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: Theme.of(context)
                         .textTheme
-                        .titleSmall!
+                        .titleMedium!
                         .copyWith(color: Theme.of(context).colorScheme.onSecondary),
                   ),
                 ),
@@ -217,10 +217,10 @@ class SectionExperience extends StatelessWidget {
                                   .copyWith(fontWeight: FontWeight.w900, color: Theme.of(context).colorScheme.primary),
                             ),
                             const SizedBox(width: 8),
-                            Expanded(
+                              Expanded(
                               child: Text(
                                 text,
-                                style: Theme.of(context).textTheme.bodySmall!,
+                                style: Theme.of(context).textTheme.bodyMedium!,
                                 textAlign: TextAlign.justify,
                               ),
                             ),

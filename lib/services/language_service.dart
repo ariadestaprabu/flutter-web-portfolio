@@ -5,7 +5,7 @@ class LanguageProvider extends ChangeNotifier {
 
   String get locale => _locale;
 
-  String get oppositeLocale => _locale == 'en' ? 'id' : 'en';
+  String get oppositeLocale => _locale == 'en' ? 'en' : 'id';
 
   void toggleLanguage() {
     _locale = _locale == 'en' ? 'id' : 'en';

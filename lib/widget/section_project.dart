@@ -81,8 +81,8 @@ class SectionProject extends StatelessWidget {
       margin: EdgeInsets.all(getW * 0.05),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.2),
-        border: Border.all(color: Theme.of(context).hintColor.withOpacity(0.2), width: 1),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.2),
+        border: Border.all(color: Theme.of(context).hintColor.withValues(alpha: 0.2), width: 1),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -175,8 +175,8 @@ class SectionProject extends StatelessWidget {
       margin: EdgeInsets.only(top: getH * 0.03),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.2),
-        border: Border.all(color: Theme.of(context).hintColor.withOpacity(0.2), width: 1),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.2),
+        border: Border.all(color: Theme.of(context).hintColor.withValues(alpha: 0.2), width: 1),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Row(

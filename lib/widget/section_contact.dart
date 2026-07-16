@@ -190,7 +190,7 @@ class _SectionContactState extends State<SectionContact> {
         FilledButton.icon(
           onPressed: resetForm,
           style: FilledButton.styleFrom(
-            fixedSize: const Size(200, 45),
+            fixedSize: const Size(300, 45),
             padding: const EdgeInsets.all(10),
           ),
           icon: const Icon(Icons.refresh),

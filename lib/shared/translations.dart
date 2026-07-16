@@ -52,9 +52,9 @@ class AppTranslations {
       'section_latest_project': 'My Latest Project',
       'nusatic_date': 'Jan 2025 ~ Present',
       'nusatic_desc':
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+          "Nusatic App 📱 is the official application of the Nusatic Nusapet event by PT Akuatik Flona Nusantara Kreasi, designed to expand the reach and ensure the continuity of the event experience for all visitors and participants.\n\nThis app serves as a digital solution that allows the Nusatic event—which takes place only three days a year—to remain accessible and engaging at any time. 🗓️ With Nusatic App, users can perform various essential activities such as 🎟️ purchasing and redeeming event tickets digitally, ℹ️ accessing complete event schedules and participant information, and browsing 🛒 a marketplace of featured products sold by official event sellers.\n\nUnlike general marketplaces, every product available on Nusatic App is offered by ✅ trusted sellers who have officially joined the Nusatic event. This ensures product authenticity 🔍 and quality, providing buyers with greater security 🔒 and confidence.\n\nWith the support of modern technology, Nusatic App not only extends the event's presence into the digital realm 🌐 but also brings convenience 🤝, comfort 📲, and seamless year-round interaction between organizers, sellers, and visitors — all in one integrated platform. 💡",
       'nusatic_tech_desc':
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "This project is built using Flutter for the Apps and Laravel for the Panels! 🌟 With a clean interface and smooth animations, the app delivers an intuitive and interactive user experience. 💫 It uses GETX for efficient and responsive data management 🛠️, and API integration to enhance overall functionality. Authentication is handled via JWT for secure access and data protection 🔐, along with Xendit integration.",
 
       // Contact
       'contact_subtitle': "Let's talk about your project",
@@ -74,6 +74,23 @@ class AppTranslations {
       // Language toggle
       'lang_en': 'EN',
       'lang_id': 'ID',
+
+      // --- Skill Model ---
+      'skill_flutter_desc': 'Cross-platform UI framework for building natively compiled apps from a single codebase',
+      'skill_dart_desc': 'Client-optimized programming language for fast apps on any platform',
+      'skill_firebase_desc': 'Backend-as-a-Service platform providing authentication, database, hosting, and more',
+      'skill_laravel_desc': 'PHP web framework with elegant syntax for building robust web applications',
+      'skill_php_desc': 'Server-side scripting language for dynamic web development',
+      'skill_python_desc': 'Versatile programming language for web, data science, and automation',
+      'skill_sqlite_desc': 'Lightweight embedded relational database engine',
+      'skill_mysql_desc': 'Popular open-source relational database management system',
+      'skill_git_desc': 'Distributed version control system for tracking code changes',
+      'skill_github_desc': 'Code hosting platform with collaboration and CI/CD tools',
+      'skill_gitlab_desc': 'DevOps platform for source code management and CI/CD pipelines',
+      'skill_figma_desc': 'Cloud-based UI/UX design tool for collaborative interface design',
+      'skill_android_studio_desc': 'Official IDE for Android development based on IntelliJ',
+      'skill_vscode_desc': 'Lightweight code editor with extensive extension ecosystem',
+      'skill_postman_desc': 'API development platform for testing and documenting APIs',
 
       // --- Experience Model ---
       'exp_0_jobs': 'Flutter Mobile Developer',
@@ -171,9 +188,9 @@ class AppTranslations {
       'section_latest_project': 'Proyek Terbaru Saya',
       'nusatic_date': 'Jan 2025 ~ Sekarang',
       'nusatic_desc':
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.",
+          "Nusatic App 📱 merupakan aplikasi resmi dari event Nusatic Nusapet dari PT Akuatik Flona Nusantara Kreasi, dirancang untuk memperluas jangkauan serta keberlanjutan pengalaman event bagi seluruh pengunjung maupun peserta.\n\nAplikasi ini hadir sebagai solusi digital agar event Nusatic, yang hanya berlangsung selama 3 hari dalam setahun, dapat tetap diakses dan dinikmati kapan saja. 🗓️ Melalui Nusatic App, pengguna dapat melakukan berbagai aktivitas penting seperti 🎟️ pembelian dan penukaran tiket secara digital, ℹ️ mengakses informasi lengkap seputar agenda dan peserta event, serta menjelajahi 🛒 marketplace yang menjual produk-produk unggulan dari seller resmi yang berpartisipasi langsung dalam event Nusatic.\n\nBerbeda dengan marketplace umum lainnya, setiap produk yang tersedia di Nusatic App didukung oleh ✅ seller terpercaya yang telah bergabung di event Nusatic. Hal ini memastikan keaslian 🔍 (originalitas) dan kualitas produk, memberikan rasa aman 🔒 dan keyakinan lebih bagi para pembeli.\n\nDengan dukungan teknologi ini, Nusatic App tidak hanya memperpanjang usia event ke ranah digital 🌐, tetapi juga menghadirkan kemudahan 🤝, kenyamanan 📲, dan kesinambungan interaksi antara penyelenggara, seller, dan pengunjung sepanjang tahun dalam satu platform terintegrasi. 💡",
       'nusatic_tech_desc':
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "Proyek ini dibangun menggunakan Flutter untuk Apps dan Laravel untuk Panels ! 🌟 Dengan antarmuka yang sederhana dan animasi yang halus, aplikasi ini menawarkan pengalaman pengguna yang mulus dan interaktif. 💫 Menggunakan GETX untuk pengelolaan data yang efisien dan responsif 🛠️, serta integrasi API untuk meningkatkan fungsionalitas. Autentikasi menggunakan JWT untuk akses yang aman dan perlindungan data 🔐, serta integrasi Xendit untuk proses transaksi yang aman. 💳🔒",
 
       // Contact
       'contact_subtitle': 'Mari bicarakan proyek Anda',
@@ -193,6 +210,23 @@ class AppTranslations {
       // Language toggle
       'lang_en': 'EN',
       'lang_id': 'ID',
+
+      // --- Skill Model ---
+      'skill_flutter_desc': 'Framework UI lintas platform untuk membangun aplikasi yang dikompilasi secara native dari satu basis kode',
+      'skill_dart_desc': 'Bahasa pemrograman yang dioptimalkan untuk aplikasi cepat di berbagai platform',
+      'skill_firebase_desc': 'Platform Backend-as-a-Service yang menyediakan autentikasi, database, hosting, dan lainnya',
+      'skill_laravel_desc': 'Framework web PHP dengan sintaksis elegan untuk membangun aplikasi web yang tangguh',
+      'skill_php_desc': 'Bahasa skrip sisi server untuk pengembangan web dinamis',
+      'skill_python_desc': 'Bahasa pemrograman serbaguna untuk web, sains data, dan otomasi',
+      'skill_sqlite_desc': 'Mesin basis data relasional ringan yang tertanam',
+      'skill_mysql_desc': 'Sistem manajemen basis data relasional open-source populer',
+      'skill_git_desc': 'Sistem kontrol versi terdistribusi untuk melacak perubahan kode',
+      'skill_github_desc': 'Platform hosting kode dengan alat kolaborasi dan CI/CD',
+      'skill_gitlab_desc': 'Platform DevOps untuk manajemen kode sumber dan pipeline CI/CD',
+      'skill_figma_desc': 'Alat desain UI/UX berbasis cloud untuk desain antarmuka kolaboratif',
+      'skill_android_studio_desc': 'IDE resmi untuk pengembangan Android berbasis IntelliJ',
+      'skill_vscode_desc': 'Editor kode ringan dengan ekosistem ekstensi yang luas',
+      'skill_postman_desc': 'Platform pengembangan API untuk menguji dan mendokumentasikan API',
 
       // --- Experience Model ---
       'exp_0_jobs': 'Flutter Mobile Developer',

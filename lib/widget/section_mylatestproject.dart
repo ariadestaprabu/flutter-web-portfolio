@@ -55,7 +55,9 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
 
   Widget smallScreen(double getH, getW) {
     return Container(
-      margin: EdgeInsets.symmetric(vertical: ResposiveLayout.isSmallScreen(context) ? getH * 0.01 : getH * 0.03, horizontal: ResposiveLayout.isSmallScreen(context) ? getW * 0.01 : getW * 0.03),
+      margin: EdgeInsets.symmetric(
+          vertical: ResposiveLayout.isSmallScreen(context) ? getH * 0.01 : getH * 0.03,
+          horizontal: ResposiveLayout.isSmallScreen(context) ? getW * 0.01 : getW * 0.03),
       width: getW,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -91,7 +93,7 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
                 reverse: true,
                 child: Row(
                     children: List.generate(
-                          30,
+                        30,
                         (index) => Padding(
                               padding: const EdgeInsets.all(10),
                               child: Image.asset(
@@ -130,58 +132,58 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
+              Container(padding: const EdgeInsets.all(10), width: getW * 0.4, child: descNusaticItems()),
               InkWell(
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (_) => const LatestPage(imagePrefix: 'img_nusatic', imageExt: 'webp')),
-                );
-              },
-              borderRadius: BorderRadius.circular(12),
-              child: Container(
-                width: getW * 0.4,
-                height: getH * 0.7,
-                decoration: const BoxDecoration(
-                    image: DecorationImage(
-                  image: AssetImage('assets/images/img_bgapp2.webp'),
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.high,
-                )),
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return LinearGradient(
-                      colors: [
-                        Theme.of(context).colorScheme.shadow,
-                        Colors.transparent,
-                        Colors.transparent,
-                        Theme.of(context).colorScheme.shadow
-                      ],
-                      stops: const [0.0, 0.1, 0.9, 1.0],
-                      begin: Alignment.centerLeft,
-                      end: Alignment.centerRight,
-                    ).createShader(bounds);
-                  },
-                  blendMode: BlendMode.dstOut,
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    reverse: true,
-                    controller: _scrollControllerMyLatestProject,
-                    child: Row(
-                        children: List.generate(
-                            30,
-                            (index) => Padding(
-                                  padding: const EdgeInsets.all(10),
-                                  child: Image.asset(
-                                    'assets/img_nusatic/img_nusatic${index + 1}.webp',
-                                    height: getW * 0.3,
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                ))),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const LatestPage(imagePrefix: 'img_nusatic', imageExt: 'webp')),
+                  );
+                },
+                borderRadius: BorderRadius.circular(12),
+                child: Container(
+                  width: getW * 0.4,
+                  height: getH * 0.7,
+                  decoration: const BoxDecoration(
+                      image: DecorationImage(
+                    image: AssetImage('assets/images/img_bgapp2.webp'),
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                  )),
+                  child: ShaderMask(
+                    shaderCallback: (Rect bounds) {
+                      return LinearGradient(
+                        colors: [
+                          Theme.of(context).colorScheme.shadow,
+                          Colors.transparent,
+                          Colors.transparent,
+                          Theme.of(context).colorScheme.shadow
+                        ],
+                        stops: const [0.0, 0.1, 0.9, 1.0],
+                        begin: Alignment.centerLeft,
+                        end: Alignment.centerRight,
+                      ).createShader(bounds);
+                    },
+                    blendMode: BlendMode.dstOut,
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      reverse: true,
+                      controller: _scrollControllerMyLatestProject,
+                      child: Row(
+                          children: List.generate(
+                              30,
+                              (index) => Padding(
+                                    padding: const EdgeInsets.all(10),
+                                    child: Image.asset(
+                                      'assets/img_nusatic/img_nusatic${index + 1}.webp',
+                                      height: getW * 0.3,
+                                      fit: BoxFit.fitWidth,
+                                    ),
+                                  ))),
+                    ),
                   ),
                 ),
               ),
-            ),
-              Container(padding: const EdgeInsets.all(10), width: getW * 0.4, child: descNusaticItems()),
             ],
           ),
         ],
@@ -248,8 +250,8 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
               featureText(AppTranslations.of(context, 'tech_backend'), 'Laravel', nusaticLaravelGithub),
               featureText(AppTranslations.of(context, 'tech_api'), 'Postman Collection', nusaticPostman),
               featureText(AppTranslations.of(context, 'tech_database'), 'MySql', 'https://www.mysql.com/'),
-              featureText(AppTranslations.of(context, 'tech_payment'), 'Midtrans', 'https://midtrans.com/'),
-              featureText(AppTranslations.of(context, 'tech_video'), 'ariadestap.dev', instagram)
+              featureText(AppTranslations.of(context, 'tech_payment'), 'Xendit', 'https://xendit.co/'),
+              featureText(AppTranslations.of(context, 'Download App'), 'Nusatic App', 'https://nusatic.app/download')
             ],
           ),
         ),
