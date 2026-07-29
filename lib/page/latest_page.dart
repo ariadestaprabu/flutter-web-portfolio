@@ -22,11 +22,12 @@ class LatestPage extends StatelessWidget {
     return Scaffold(
       appBar: customAppBar(
         context,
-        onTapToSection: (section) => Navigator.pop(context),
+        showBack: true,
+        onTapToSection: (section) => Navigator.pop(context, section),
       ),
       drawer: customDrawer(
         context,
-        onTapToSection: (section) => Navigator.pop(context),
+        onTapToSection: (section) => Navigator.pop(context, section),
       ),
       body: SingleChildScrollView(
         child: Padding(

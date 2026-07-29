@@ -7,7 +7,7 @@ Widget customDrawer(BuildContext context, {required Function(String) onTapToSect
     return ListTile(
         onTap: () {
           onTapToSection(section);
-          Navigator.pop(context);
+          if (context.mounted) Navigator.pop(context);
         },
         title: Text(
           label,

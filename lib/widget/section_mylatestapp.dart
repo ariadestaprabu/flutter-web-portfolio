@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'package:ariadesta/page/latest_page.dart';
 import 'package:ariadesta/shared/shared_method.dart';
 import 'package:ariadesta/shared/shared_value.dart';
 import 'package:ariadesta/shared/translations.dart';
@@ -8,7 +7,9 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class SectionMyLatestApp extends StatefulWidget {
-  const SectionMyLatestApp({super.key});
+  final VoidCallback? onTap;
+
+  const SectionMyLatestApp({super.key, this.onTap});
 
   @override
   State<SectionMyLatestApp> createState() => _SectionMyLatestAppState();
@@ -70,12 +71,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
             height: 10,
           ),
           InkWell(
-            onTap: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const LatestPage()),
-              );
-            },
+            onTap: () => widget.onTap?.call(),
             borderRadius: BorderRadius.circular(12),
             child: Container(
               height: getH * 0.4,
@@ -132,12 +128,7 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               InkWell(
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => const LatestPage()),
-                  );
-                },
+                onTap: () => widget.onTap?.call(),
                 borderRadius: BorderRadius.circular(12),
                 child: Container(
                   width: getW * 0.4,

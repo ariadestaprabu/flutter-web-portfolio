@@ -51,12 +51,35 @@ class SectionHero extends StatelessWidget {
                   ),
                   Align(
                       alignment: Alignment.bottomRight,
-                      child: Image.asset(
-                        'assets/images/img_profile.png',
+                      child: SizedBox(
                         width: getW * 0.4,
                         height: getH * 0.5,
-                        alignment: Alignment.topLeft,
-                        fit: BoxFit.cover,
+                        child: Stack(
+                          children: [
+                            Image.asset(
+                              'assets/images/img_profile.png',
+                              width: getW * 0.4,
+                              height: getH * 0.5,
+                              opacity: const AlwaysStoppedAnimation(0.8),
+                              alignment: Alignment.topLeft,
+                              fit: BoxFit.cover,
+                            ),
+                            AnimatedOpacity(
+                              curve: Curves.easeInToLinear,
+                              alwaysIncludeSemantics: true,
+                              duration: const Duration(milliseconds: 1000),
+                              opacity: Theme.of(context).brightness == Brightness.light ? 0.6 : 0.0,
+                              child: Image.asset(
+                                'assets/images/img_profile_light.png',
+                                width: getW * 0.4,
+                                height: getH * 0.5,
+                                opacity: const AlwaysStoppedAnimation(0.8),
+                                alignment: Alignment.topLeft,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                          ],
+                        ),
                       )),
                   Align(
                     alignment: Alignment.bottomLeft,
@@ -92,7 +115,7 @@ class SectionHero extends StatelessWidget {
                             valueColor: AlwaysStoppedAnimation(
                               Theme.of(context).colorScheme.primary,
                             ),
-                            value: 0.1,
+                            value: 0.3,
                             minHeight: 2,
                           ),
                           const SizedBox(
@@ -165,12 +188,13 @@ class SectionHero extends StatelessWidget {
                           valueColor: AlwaysStoppedAnimation(
                             Theme.of(context).colorScheme.primary,
                           ),
-                          value: 0.1,
+                          value: 0.3,
                           minHeight: 2,
                         ),
                         const SizedBox(
                           height: 10,
                         ),
+                        
                       ],
                     ),
                   ),
@@ -180,19 +204,35 @@ class SectionHero extends StatelessWidget {
                   flex: 40,
                   child: Align(
                     alignment: Alignment.bottomRight,
-                    child: Container(
-                        height: getH * 0.5,
-                        decoration: const BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(
-                              'assets/images/img_profile.png',
-                            ),
-                            opacity: 0.8,
+                    child: SizedBox(
+                      height: getH * 0.5,
+                      child: Stack(
+                        children: [
+                          Image.asset(
+                            'assets/images/img_profile.png',
+                            height: getH * 0.5,
+                            opacity: const AlwaysStoppedAnimation(0.8),
                             alignment: Alignment.bottomRight,
                             fit: BoxFit.fitHeight,
                             filterQuality: FilterQuality.high,
                           ),
-                        )),
+                          AnimatedOpacity(
+                            curve: Curves.easeInToLinear,
+                            alwaysIncludeSemantics: true,
+                            duration: const Duration(milliseconds: 1000),
+                            opacity: Theme.of(context).brightness == Brightness.light ? 0.6 : 0.0,
+                            child: Image.asset(
+                              'assets/images/img_profile_light.png',
+                              height: getH * 0.5,
+                              opacity: const AlwaysStoppedAnimation(0.8),
+                              alignment: Alignment.bottomRight,
+                              fit: BoxFit.fitHeight,
+                              filterQuality: FilterQuality.high,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ],

@@ -6,7 +6,7 @@ import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-PreferredSizeWidget customAppBar(BuildContext context, {required Function(String) onTapToSection}) {
+PreferredSizeWidget customAppBar(BuildContext context, {required Function(String) onTapToSection, bool showBack = false}) {
   final themeProvider = Provider.of<ThemeProvider>(context, listen: false);
   final lang = context.watch<LanguageProvider>();
   Widget navButton(String label, String section) {
@@ -21,17 +21,22 @@ PreferredSizeWidget customAppBar(BuildContext context, {required Function(String
   return ResposiveLayout.isSmallScreen(context)
       ? AppBar(
           leading: ResposiveLayout.isSmallScreen(context)
-              ? Builder(
-                  builder: (context) {
-                    return IconButton(
-                      icon: const Icon(Icons.menu),
-                      onPressed: () {
-                        Scaffold.of(context).openDrawer();
+              ? showBack
+                  ? IconButton(
+                      icon: const Icon(Icons.arrow_back_ios),
+                      onPressed: () => Navigator.pop(context),
+                    )
+                  : Builder(
+                      builder: (context) {
+                        return IconButton(
+                          icon: const Icon(Icons.menu),
+                          onPressed: () {
+                            Scaffold.of(context).openDrawer();
+                          },
+                          tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+                        );
                       },
-                      tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
-                    );
-                  },
-                )
+                    )
               : null,
           title: ListTile(
             leading: ImageIcon(

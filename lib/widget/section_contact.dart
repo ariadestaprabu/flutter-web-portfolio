@@ -76,7 +76,7 @@ class _SectionContactState extends State<SectionContact> {
       width: getW * (isSmallScreen ? 0.9 : 0.8),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
-        borderRadius: BorderRadius.circular(isSmallScreen?15 : 30),
+        borderRadius: BorderRadius.circular(isSmallScreen ? 15 : 30),
         boxShadow: [
           BoxShadow(
             color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.2),
@@ -90,7 +90,7 @@ class _SectionContactState extends State<SectionContact> {
           ? Column(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
               children: [
-                SizedBox(width: getW * 0.8, child: infoContactItem(getH * 0.35,isSmallScreen: isSmallScreen)),
+                SizedBox(width: getW * 0.8, child: infoContactItem(getH * 0.35, isSmallScreen: isSmallScreen)),
                 SizedBox(width: getW * 0.8, child: _isSuccess ? infoSuccessItem() : formSendMessage())
               ],
             )
@@ -115,9 +115,10 @@ class _SectionContactState extends State<SectionContact> {
           TextField(
             controller: _senderEmailController,
             decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+                contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
+                  gapPadding: 10.0,
                 ),
                 hintText: AppTranslations.of(context, 'email_hint'),
                 fillColor: Theme.of(context).hintColor),
@@ -128,7 +129,7 @@ class _SectionContactState extends State<SectionContact> {
           TextField(
             controller: _subjectController,
             decoration: InputDecoration(
-                contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+                contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), gapPadding: 10.0),
                 hintText: AppTranslations.of(context, 'subject_hint'),
                 fillColor: Theme.of(context).hintColor),
@@ -142,7 +143,7 @@ class _SectionContactState extends State<SectionContact> {
               maxLines: null,
               minLines: 8,
               decoration: InputDecoration(
-                  contentPadding: const EdgeInsets.symmetric(vertical: 8, horizontal: 20),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), gapPadding: 10.0),
                   hintText: AppTranslations.of(context, 'message_hint'),
                   fillColor: Theme.of(context).hintColor),
@@ -153,8 +154,8 @@ class _SectionContactState extends State<SectionContact> {
           ),
           FilledButton(
               onPressed: sendEmail,
-              style:
-                  FilledButton.styleFrom(fixedSize: Size(MediaQuery.of(context).size.width, 40), padding: const EdgeInsets.all(10)),
+              style: FilledButton.styleFrom(
+                  fixedSize: Size(MediaQuery.of(context).size.width, 40), padding: const EdgeInsets.all(10)),
               child: Text(
                 AppTranslations.of(context, 'send_btn'),
                 style: Theme.of(context).textTheme.labelLarge!.copyWith(color: Theme.of(context).colorScheme.onPrimary),
@@ -200,48 +201,58 @@ class _SectionContactState extends State<SectionContact> {
     );
   }
 
-  Widget infoContactItem(double getH,{isSmallScreen = false}) {
-    return SizedBox(
-      height: getH,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [
-          Text(
-            AppTranslations.of(context, 'section_contact'),
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium!
-                .copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
-          ),
-          Text(
-            AppTranslations.of(context, 'contact_subtitle'),
-            style: isSmallScreen? Theme.of(context).textTheme.headlineMedium!.copyWith(color: Theme.of(context).colorScheme.primary,fontSize: 35)
-            : Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
-          ),
-          Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(email, style: Theme.of(context).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w900)),
-            Text(phone, style: Theme.of(context).textTheme.titleSmall),
-            Text(address, style: Theme.of(context).textTheme.titleSmall),
-          ]),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              iconUrl(github, 'assets/icons/ic_gith.webp'),
-              iconUrl(linkedin, 'assets/icons/ic_linkedin.webp'),
-              iconUrl(instagram, 'assets/icons/ic_instagram.webp'),
-              iconUrl(whatsapp, 'assets/icons/ic_whatsapp.webp'),
-              iconUrl(telegram, 'assets/icons/ic_telegram.webp'),
-              const SizedBox(
-                height: 10,
-              )
-            ],
-          ),
-          const SizedBox(
-            height: 10,
-          )
-        ],
-      ),
+  Widget infoContactItem(double getH, {isSmallScreen = false}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      // mainAxisAlignment: MainAxisAlignment.spaceAround,
+      children: [
+        Text(
+          AppTranslations.of(context, 'section_contact'),
+          style: Theme.of(context)
+              .textTheme
+              .titleMedium!
+              .copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Text(
+          AppTranslations.of(context, 'contact_subtitle'),
+          style: isSmallScreen
+              ? Theme.of(context)
+                  .textTheme
+                  .headlineMedium!
+                  .copyWith(color: Theme.of(context).colorScheme.primary, fontSize: 28)
+              : Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
+        ),
+        const SizedBox(
+          height: 10,
+        ),
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(email, style: Theme.of(context).textTheme.titleSmall!.copyWith(fontWeight: FontWeight.w700)),
+          Text(phone, style: Theme.of(context).textTheme.titleSmall),
+          Text(address, style: Theme.of(context).textTheme.titleSmall),
+        ]),
+        const SizedBox(
+          height: 10,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            iconUrl(github, 'assets/icons/ic_gith.webp'),
+            iconUrl(linkedin, 'assets/icons/ic_linkedin.webp'),
+            iconUrl(instagram, 'assets/icons/ic_instagram.webp'),
+            iconUrl(whatsapp, 'assets/icons/ic_whatsapp.webp'),
+            iconUrl(telegram, 'assets/icons/ic_telegram.webp'),
+            const SizedBox(
+              height: 10,
+            )
+          ],
+        ),
+        const SizedBox(
+          height: 10,
+        )
+      ],
     );
   }
 

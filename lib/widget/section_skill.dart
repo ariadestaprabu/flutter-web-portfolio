@@ -2,12 +2,13 @@ import 'package:ariadesta/model/model.dart';
 import 'package:ariadesta/services/language_service.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
-import 'package:ariadesta/page/skill_page.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 class SectionSkill extends StatefulWidget {
-  const SectionSkill({super.key});
+  final VoidCallback? onTap;
+
+  const SectionSkill({super.key, this.onTap});
 
   @override
   State<SectionSkill> createState() => _SectionSkillState();
@@ -67,14 +68,7 @@ class _SectionSkillState extends State<SectionSkill> {
         ),
         Text(AppTranslations.of(context, 'skills_subtitle')),
         InkWell(
-          onTap: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const SkillPage(),
-              ),
-            );
-          },
+          onTap: () => widget.onTap?.call(),
           borderRadius: BorderRadius.circular(12),
           child: Container(
             height: getH * 0.15,

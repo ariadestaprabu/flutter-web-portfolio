@@ -1,6 +1,5 @@
 import 'package:ariadesta/theme/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 abstract final class AppTheme {
   static ThemeData light() {
@@ -20,7 +19,7 @@ abstract final class AppTheme {
   }
 
   static ThemeData _build(ColorScheme colorScheme) {
-    final textTheme = GoogleFonts.poppinsTextTheme().apply(
+    final textTheme = const TextTheme().apply(
       bodyColor: colorScheme.onSurface,
       displayColor: colorScheme.onSurface,
     );
@@ -28,6 +27,7 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      fontFamily: 'Poppins',
       textTheme: textTheme,
       appBarTheme: const AppBarTheme(
         elevation: 4,

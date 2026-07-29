@@ -1,4 +1,6 @@
 import 'package:ariadesta/animation/animation.dart';
+import 'package:ariadesta/page/latest_page.dart';
+import 'package:ariadesta/page/skill_page.dart';
 import 'package:ariadesta/widget/section_about.dart';
 import 'package:ariadesta/widget/section_contact.dart';
 import 'package:ariadesta/widget/section_drawer.dart';
@@ -49,52 +51,59 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
+  Future<void> _openSubPage(Widget page) async {
+    final result = await Navigator.push(context, MaterialPageRoute(builder: (_) => page));
+    if (result is String && mounted) {
+      scrollToSection(result);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: customAppBar(context, onTapToSection: scrollToSection),
         drawer: customDrawer(context, onTapToSection: scrollToSection),
         body: SingleChildScrollView(
-          child: CustomAnimation(
-            delay: const Duration(milliseconds: 1500),
-            child: Column(
-              children: [
-                SectionHero(
-                  key: sectionKeyHero,
-                ),
-                linearSolid(50),
-                Column(
-                  key: sectionKeyAbout,
-                  children: [
-                    const SectionAbout(),
-                    linearSolid(50),
-                    const SectionSkill(),
-                  ],
-                ),
-                linearSolid(50),
-                SectionMyLatestProject(
-                  key: sectionKeyLatest,
-                ),
-                linearSolid(50),
-                const SectionMyLatestApp(
-                  // key: sectionKeyLatest,
-                ),
-                linearSolid(50),
-                SectionExperience(
-                  key: sectionKeyExperience,
-                ),
-                linearSolid(50),
-                SectionProject(
-                  key: sectionKeyProject,
-                ),
-                linearSolid(50),
-                SectionContact(
-                  key: sectionKeyContact,
-                ),
-                linearSolid(50),
-                const SectionFooter()
-              ],
-            ),
+          child: Column(
+            children: [
+              SectionHero(
+                key: sectionKeyHero,
+              ),
+              linearSolid(50),
+              Column(
+                key: sectionKeyAbout,
+                children: [
+                  const SectionAbout(),
+                  linearSolid(50),
+                  SectionSkill(
+                    onTap: () => _openSubPage(const SkillPage()),
+                  ),
+                ],
+              ),
+              linearSolid(50),
+              SectionMyLatestProject(
+                key: sectionKeyLatest,
+                onTap: () => _openSubPage(const LatestPage(imagePrefix: 'img_nusatic', imageExt: 'webp')),
+              ),
+              linearSolid(50),
+              SectionMyLatestApp(
+                onTap: () => _openSubPage(const LatestPage()),
+              ),
+              linearSolid(50),
+              SectionExperience(
+                key: sectionKeyExperience,
+              ),
+              linearSolid(50),
+              SectionProject(
+                key: sectionKeyProject,
+              ),
+              linearSolid(50),
+              SectionContact(
+                key: sectionKeyContact,
+              ),
+              linearSolid(50),
+              const SectionFooter()
+            ],
           ),
         ));
   }
