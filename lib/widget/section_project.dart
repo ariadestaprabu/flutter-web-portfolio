@@ -6,8 +6,28 @@ import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-class SectionProject extends StatelessWidget {
+class SectionProject extends StatefulWidget {
   const SectionProject({super.key});
+
+  @override
+  State<SectionProject> createState() => _SectionProjectState();
+}
+
+class _SectionProjectState extends State<SectionProject> {
+  int currentIndex = 0;
+  late PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(viewportFraction: 0.7);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,12 +76,63 @@ class SectionProject extends StatelessWidget {
                 style:
                     Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
               ),
-              Column(
-                children: listProject
-                    .map(
-                      (item) => projectCard(context, getH, getW * 0.6, data: item),
-                    )
-                    .toList(),
+              const SizedBox(
+                height: 20,
+              ),
+              Container(
+                margin: EdgeInsets.symmetric(horizontal: getW * 0.02),
+                height: getH * 0.45,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        // shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                      padding: const EdgeInsets.all(20),
+                      icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).colorScheme.primary),
+                      onPressed: currentIndex > 0
+                          ? () => _pageController.previousPage(
+                              duration: const Duration(milliseconds: 300), curve: Curves.easeInOut)
+                          : null,
+                    ),
+                    const SizedBox(
+                      width: 17,
+                    ),
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _pageController,
+                        itemCount: listProject.length,
+                        onPageChanged: (i) => setState(() => currentIndex = i),
+                        itemBuilder: (_, i) => Padding(
+                          padding: EdgeInsets.symmetric(horizontal: getW * 0.02),
+                          child: projectCard(context, getH, getW, data: listProject[i]),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 17,
+                    ),
+                    IconButton(
+                      style: IconButton.styleFrom(
+                        backgroundColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                        // shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                      ),
+                      padding: const EdgeInsets.all(20),
+                      // splashColor: Colors.amber,
+                      icon: Icon(
+                        Icons.arrow_forward_ios_rounded,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      onPressed: currentIndex < listProject.length - 1
+                          ? () => _pageController.nextPage(
+                              duration: const Duration(milliseconds: 300), curve: Curves.easeInOut)
+                          : null,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(
                 height: 30,
@@ -171,35 +242,42 @@ class SectionProject extends StatelessWidget {
     required ProjectModel data,
   }) {
     return Container(
-      width: getW,
-      margin: EdgeInsets.only(top: getH * 0.03),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      margin: EdgeInsets.symmetric(vertical: getH * 0.01),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.2),
-        border: Border.all(color: Theme.of(context).hintColor.withValues(alpha: 0.2), width: 1),
-        borderRadius: BorderRadius.circular(10),
-      ),
+          color: Theme.of(context).colorScheme.surface,
+          border: Border.all(color: Theme.of(context).hintColor.withValues(alpha: 0.2), width: 1),
+          borderRadius: BorderRadius.circular(10),
+          boxShadow: [
+            BoxShadow(
+              color: Theme.of(context).colorScheme.shadow.withValues(alpha: 0.2),
+              spreadRadius: 0.1,
+              blurRadius: 10,
+              offset: const Offset(-3, 3),
+            ),
+          ]),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: Image.asset(
                 'assets/images/${data.image.first}',
-                width: getW * 0.35,
+                width: MediaQuery.of(context).size.width * 0.2,
                 opacity: const AlwaysStoppedAnimation(0.9),
-                fit: BoxFit.fitHeight,
+                fit: BoxFit.fitWidth,
               )),
-          const SizedBox(
-            height: 30,
-          ),
+          
           Expanded(
             child: Padding(
-              padding: const EdgeInsets.only(top: 10, left: 12),
+              padding: const EdgeInsets.only(top: 10, left: 20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
                 children: [
+                  // const Spacer(),
                   Container(
                     padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
                     decoration: BoxDecoration(
@@ -236,30 +314,33 @@ class SectionProject extends StatelessWidget {
                                 Expanded(
                                   child: Text(
                                     text,
-                                    style: Theme.of(context).textTheme.bodySmall!,
+                                    // style: Theme.of(context).textTheme.bodySmall!,
                                   ),
                                 ),
                               ],
                             ))
                         .toList(),
                   ),
-                  Container(
-                    alignment: Alignment.bottomRight,
-                    child: IconButton(
-                      icon: Icon(
-                        Icons.open_in_new,
-                        size: 30,
-                        color: Theme.of(context).colorScheme.primary,
-                      ),
-                      onPressed: () async {
-                        await iconLaunchURL(data.url);
-                      },
-                    ),
-                  )
+                  // const Spacer(),
+                  
                 ],
               ),
             ),
           ),
+          Align(
+            // bottom: 0,
+            alignment: Alignment.bottomRight,
+            child: IconButton(
+              icon: Icon(
+                Icons.open_in_new,
+                size: 30,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              onPressed: () async {
+                await iconLaunchURL(data.url);
+              },
+            ),
+          )
         ],
       ),
     );
