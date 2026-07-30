@@ -56,7 +56,7 @@ class AppTranslations {
           "This project is built using Flutter for the Apps and Laravel for the Panels! 🌟 With a clean interface and smooth animations, the app delivers an intuitive and interactive user experience. 💫 It uses GETX for efficient and responsive data management 🛠️, and API integration to enhance overall functionality. Authentication is handled via JWT for secure access and data protection 🔐, along with Xendit integration.",
 
       // Contact
-      'contact_subtitle': "Let's talk about your project",
+      'contact_subtitle': "Let's discuss your project",
       'email_hint': 'Your Mail',
       'subject_hint': 'How I Can Help You',
       'message_hint': 'Message',
@@ -189,7 +189,7 @@ class AppTranslations {
           "Proyek ini dibangun menggunakan Flutter untuk Apps dan Laravel untuk Panels ! 🌟 Dengan antarmuka yang sederhana dan animasi yang halus, aplikasi ini menawarkan pengalaman pengguna yang mulus dan interaktif. 💫 Menggunakan GETX untuk pengelolaan data yang efisien dan responsif 🛠️, serta integrasi API untuk meningkatkan fungsionalitas. Autentikasi menggunakan JWT untuk akses yang aman dan perlindungan data 🔐, serta integrasi Xendit untuk proses transaksi yang aman. 💳🔒",
 
       // Contact
-      'contact_subtitle': 'Mari bicarakan proyek Anda',
+      'contact_subtitle': 'Mari diskusikan project Anda',
       'email_hint': 'Email Anda',
       'subject_hint': 'Bagaimana Saya Bisa Membantu',
       'message_hint': 'Pesan',
