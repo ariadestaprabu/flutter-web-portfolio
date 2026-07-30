@@ -69,7 +69,7 @@ class _SectionProjectState extends State<SectionProject> {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               const SizedBox(
-                height: 10,
+                height: 20,
               ),
               Text(
                 AppTranslations.of(context, 'section_project'),
