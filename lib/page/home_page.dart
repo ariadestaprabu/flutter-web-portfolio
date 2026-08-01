@@ -7,6 +7,7 @@ import 'package:ariadesta/widget/section_drawer.dart';
 import 'package:ariadesta/widget/section_experience.dart';
 import 'package:ariadesta/widget/section_footer.dart';
 import 'package:ariadesta/widget/section_hero.dart';
+import 'package:ariadesta/widget/loading_overlay.dart';
 import 'package:ariadesta/widget/section_mylatestapp.dart';
 import 'package:ariadesta/widget/section_mylatestproject.dart';
 import 'package:ariadesta/widget/section_navbar.dart';
@@ -60,52 +61,57 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-        appBar: customAppBar(context, onTapToSection: scrollToSection),
-        drawer: customDrawer(context, onTapToSection: scrollToSection),
-        body: SingleChildScrollView(
-          child: Column(
-            children: [
-              SectionHero(
-                key: sectionKeyHero,
-              ),
-              linearSolid(50),
-              Column(
-                key: sectionKeyAbout,
+    return Stack(
+      children: [
+        Scaffold(
+            appBar: customAppBar(context, onTapToSection: scrollToSection),
+            drawer: customDrawer(context, onTapToSection: scrollToSection),
+            body: SingleChildScrollView(
+              child: Column(
                 children: [
-                  const SectionAbout(),
-                  linearSolid(50),
-                  SectionSkill(
-                    onTap: () => _openSubPage(const SkillPage()),
+                  SectionHero(
+                    key: sectionKeyHero,
                   ),
+                  linearSolid(50),
+                  Column(
+                    key: sectionKeyAbout,
+                    children: [
+                      const SectionAbout(),
+                      linearSolid(50),
+                      SectionSkill(
+                        onTap: () => _openSubPage(const SkillPage()),
+                      ),
+                    ],
+                  ),
+                  linearSolid(50),
+                  SectionMyLatestProject(
+                    key: sectionKeyLatest,
+                    onTap: () => _openSubPage(const LatestPage(imagePrefix: 'img_nusatic', imageExt: 'webp')),
+                  ),
+                  linearSolid(50),
+                  SectionMyLatestApp(
+                    onTap: () => _openSubPage(const LatestPage()),
+                  ),
+                  linearSolid(50),
+                  SectionExperience(
+                    key: sectionKeyExperience,
+                  ),
+                  linearSolid(50),
+                  SectionProject(
+                    key: sectionKeyProject,
+                  ),
+                  linearSolid(50),
+                  SectionContact(
+                    key: sectionKeyContact,
+                  ),
+                  linearSolid(50),
+                  const SectionFooter()
                 ],
               ),
-              linearSolid(50),
-              SectionMyLatestProject(
-                key: sectionKeyLatest,
-                onTap: () => _openSubPage(const LatestPage(imagePrefix: 'img_nusatic', imageExt: 'webp')),
-              ),
-              linearSolid(50),
-              SectionMyLatestApp(
-                onTap: () => _openSubPage(const LatestPage()),
-              ),
-              linearSolid(50),
-              SectionExperience(
-                key: sectionKeyExperience,
-              ),
-              linearSolid(50),
-              SectionProject(
-                key: sectionKeyProject,
-              ),
-              linearSolid(50),
-              SectionContact(
-                key: sectionKeyContact,
-              ),
-              linearSolid(50),
-              const SectionFooter()
-            ],
-          ),
-        ));
+            )),
+        const LoadingOverlay(),
+      ],
+    );
   }
 
   Widget linearSolid(double num) {

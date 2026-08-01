@@ -88,10 +88,10 @@ class _SectionSkillState extends State<SectionSkill> {
                 ),
                 Positioned(
                   bottom: 0,
-                  right: ResposiveLayout.isSmallScreen(context) ? 10 : 60,
+                  right: ResposiveLayout.isSmallScreen(context) ? 20 : 60,
                   child: Container(
                       padding: const EdgeInsets.all(3),
-                      decoration: BoxDecoration(color: Theme.of(context).disabledColor.withValues(alpha: 0.2),borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(color: Theme.of(context).disabledColor.withValues(alpha: 0.1),borderRadius: BorderRadius.circular(8)),
                       child: Icon(
                         Icons.zoom_out_map_rounded,
                         size: ResposiveLayout.isSmallScreen(context) ? 14 : 20,

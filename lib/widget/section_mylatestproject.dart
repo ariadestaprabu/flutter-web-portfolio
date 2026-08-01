@@ -77,7 +77,7 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
               children: [
                 Container(
                   height: getH * 0.4,
-                  width: getW * 0.7,
+                  width: getW * 0.8,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
                       image: DecorationImage(
@@ -105,11 +105,11 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
                 ),
                   Positioned(
                           bottom: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
-                          right: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
+                          right: ResposiveLayout.isSmallScreen(context) ? 1 : 10,
                           child: Container(
                               padding: const EdgeInsets.all(3),
                               decoration: BoxDecoration(
-                                  color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+                                  color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(8)),
                               child: Icon(
                                 Icons.zoom_out_map_rounded,
@@ -198,11 +198,11 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
                     ),
                      Positioned(
                           bottom: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
-                          right: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
+                          right: ResposiveLayout.isSmallScreen(context) ? 1 : 10,
                           child: Container(
                               padding: const EdgeInsets.all(3),
                               decoration: BoxDecoration(
-                                  color: Theme.of(context).disabledColor.withValues(alpha: 0.2),
+                                  color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
                                   borderRadius: BorderRadius.circular(8)),
                               child: Icon(
                                 Icons.zoom_out_map_rounded,

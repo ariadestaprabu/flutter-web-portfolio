@@ -53,6 +53,7 @@ const List<String> listImagePaths = [
   'assets/images/img_p2_d.jpg',
   'assets/images/img_p2_l.jpg',
   'assets/images/img_profile.png',
+  'assets/images/img_profile_light.png',
   'assets/images/img_rs1.jpg',
   'assets/images/img_rs2.jpg',
   'assets/img_cuan/img_cuan1.webp',

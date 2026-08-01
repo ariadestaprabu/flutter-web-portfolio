@@ -34,6 +34,63 @@
   <title>ariadesta</title>
   <link rel="manifest" href="manifest.json">
 
+  <style>
+    html, body {
+      background-color: #000 !important;
+    }
+    .flutter-loader {
+      display: none !important;
+    }
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #000;
+      z-index: 9999;
+    }
+    #loading .loading-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    #loading .loading-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    #loading .loading-dots {
+      display: flex;
+      gap: 4px;
+    }
+    #loading .loading-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: #006776;
+      animation: loading-bounce 1.2s infinite ease-in-out;
+    }
+    #loading .loading-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+    #loading .loading-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+    @keyframes loading-bounce {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.5;
+      }
+      50% {
+        transform: translateY(-6px);
+        opacity: 1;
+      }
+    }
+  </style>
+
   <script>
     // The value below is injected by flutter build, do not touch.
     const serviceWorkerVersion = null;
@@ -42,6 +99,21 @@
   <script src="flutter.js" defer></script>
 </head>
 <body>
+  <div id="loading">
+    <div class="loading-content">
+      <img src="icons/Icon-192.png" alt="Aria Desta" class="loading-icon" />
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <script>
+    function hideLoading() {
+      document.getElementById('loading')?.remove();
+    }
+    window.addEventListener('flutter-first-frame', hideLoading);
+    document.addEventListener('dart-app-ready', hideLoading);
+  </script>
   <script>
     window.addEventListener('load', function(ev) {
       // Download main.dart.js

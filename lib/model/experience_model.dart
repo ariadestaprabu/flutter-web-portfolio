@@ -18,7 +18,7 @@ class ExperienceModel {
   static List<ExperienceModel> getListModel(String locale) {
     return [
       ExperienceModel(
-        label: 'CV Neturmeric International',
+        label: 'PT Neturmeric International',
         date: '2025 ~ Present',
         jobs: AppTranslations.ofLocale(locale, 'exp_3_jobs'),
         description: '',
