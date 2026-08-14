@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/shared_method.dart';
 import 'package:ariadesta/shared/shared_value.dart';
 import 'package:ariadesta/shared/translations.dart';
@@ -93,8 +94,9 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
                             30,
                             (index) => Padding(
                                   padding: const EdgeInsets.all(10),
-                                  child: Image.asset(
+                                  child: AppImage(
                                     'assets/img_cuan/img_cuan${index + 1}.webp',
+                                    width: 1 / 2 * (getH*0.4),
                                     height: getH * 0.4,
                                     fit: BoxFit.fitHeight,
                                   ),
@@ -182,10 +184,11 @@ class _SectionMyLatestAppState extends State<SectionMyLatestApp> {
                                   30,
                                   (index) => Padding(
                                         padding: const EdgeInsets.all(10),
-                                        child: Image.asset(
+                                        child: AppImage(
                                           'assets/img_cuan/img_cuan${index + 1}.webp',
+                                          width: 1 / 2 * (getW *0.3),
                                           height: getW * 0.3,
-                                          fit: BoxFit.fitWidth,
+                                          fit: BoxFit.fitHeight,
                                         ),
                                       ))),
                         ),

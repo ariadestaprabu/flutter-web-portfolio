@@ -1,3 +1,4 @@
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,7 @@ Widget customDrawer(BuildContext context, {required Function(String) onTapToSect
                 decoration: BoxDecoration(
                     color: Theme.of(context).colorScheme.primary,
                     borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(12))),
-                child: Image.asset('assets/logo/logo.webp',
+                child: AppImage('assets/logo/logo.webp',
                     height: MediaQuery.of(context).size.height * 0.1,
                     fit: BoxFit.fitHeight,
                     color: Theme.of(context).colorScheme.onPrimary),

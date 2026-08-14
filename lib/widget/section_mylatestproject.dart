@@ -1,4 +1,4 @@
-import 'dart:async';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/shared_method.dart';
 import 'package:ariadesta/shared/shared_value.dart';
 import 'package:ariadesta/shared/translations.dart';
@@ -95,27 +95,28 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
                             30,
                             (index) => Padding(
                                   padding: const EdgeInsets.all(10),
-                                  child: Image.asset(
+                                  child: AppImage(
                                     'assets/img_nusatic/img_nusatic${index + 1}.webp',
+                                    width: 1/2 * getH * 0.4,
                                     height: getH * 0.4,
                                     fit: BoxFit.fitHeight,
                                   ),
                                 ))),
                   ),
                 ),
-                  Positioned(
-                          bottom: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
-                          right: ResposiveLayout.isSmallScreen(context) ? 1 : 10,
-                          child: Container(
-                              padding: const EdgeInsets.all(3),
-                              decoration: BoxDecoration(
-                                  color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(8)),
-                              child: Icon(
-                                Icons.zoom_out_map_rounded,
-                                size: ResposiveLayout.isSmallScreen(context) ? 14 : 20,
-                              )),
-                        )
+                Positioned(
+                  bottom: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
+                  right: ResposiveLayout.isSmallScreen(context) ? 1 : 10,
+                  child: Container(
+                      padding: const EdgeInsets.all(3),
+                      decoration: BoxDecoration(
+                          color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(8)),
+                      child: Icon(
+                        Icons.zoom_out_map_rounded,
+                        size: ResposiveLayout.isSmallScreen(context) ? 14 : 20,
+                      )),
+                )
               ],
             ),
           ),
@@ -187,28 +188,29 @@ class _SectionMyLatestProjectState extends State<SectionMyLatestProject> {
                                   30,
                                   (index) => Padding(
                                         padding: const EdgeInsets.all(10),
-                                        child: Image.asset(
+                                        child: AppImage(
                                           'assets/img_nusatic/img_nusatic${index + 1}.webp',
+                                          width: 1/2 * getW * 0.3,
                                           height: getW * 0.3,
-                                          fit: BoxFit.fitWidth,
+                                          fit: BoxFit.fitHeight,
                                         ),
                                       ))),
                         ),
                       ),
                     ),
-                     Positioned(
-                          bottom: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
-                          right: ResposiveLayout.isSmallScreen(context) ? 1 : 10,
-                          child: Container(
-                              padding: const EdgeInsets.all(3),
-                              decoration: BoxDecoration(
-                                  color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
-                                  borderRadius: BorderRadius.circular(8)),
-                              child: Icon(
-                                Icons.zoom_out_map_rounded,
-                                size: ResposiveLayout.isSmallScreen(context) ? 14 : 20,
-                              )),
-                        )
+                    Positioned(
+                      bottom: ResposiveLayout.isSmallScreen(context) ? 5 : 10,
+                      right: ResposiveLayout.isSmallScreen(context) ? 1 : 10,
+                      child: Container(
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
+                              color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(8)),
+                          child: Icon(
+                            Icons.zoom_out_map_rounded,
+                            size: ResposiveLayout.isSmallScreen(context) ? 14 : 20,
+                          )),
+                    )
                   ],
                 ),
               ),

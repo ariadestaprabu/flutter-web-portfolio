@@ -1,4 +1,5 @@
 import 'package:ariadesta/services/download_service.dart';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
@@ -56,7 +57,7 @@ class SectionHero extends StatelessWidget {
                         height: getH * 0.5,
                         child: Stack(
                           children: [
-                            Image.asset(
+                            AppImage(
                               'assets/images/img_profile.png',
                               width: getW * 0.4,
                               height: getH * 0.5,
@@ -69,7 +70,7 @@ class SectionHero extends StatelessWidget {
                               alwaysIncludeSemantics: true,
                               duration: const Duration(milliseconds: 1000),
                               opacity: Theme.of(context).brightness == Brightness.light ? 0.6 : 0.0,
-                              child: Image.asset(
+                              child: AppImage(
                                 'assets/images/img_profile_light.png',
                                 width: getW * 0.4,
                                 height: getH * 0.5,
@@ -208,7 +209,7 @@ class SectionHero extends StatelessWidget {
                       height: getH * 0.5,
                       child: Stack(
                         children: [
-                          Image.asset(
+                          AppImage(
                             'assets/images/img_profile.png',
                             height: getH * 0.5,
                             opacity: const AlwaysStoppedAnimation(0.8),
@@ -221,7 +222,7 @@ class SectionHero extends StatelessWidget {
                             alwaysIncludeSemantics: true,
                             duration: const Duration(milliseconds: 1000),
                             opacity: Theme.of(context).brightness == Brightness.light ? 0.6 : 0.0,
-                            child: Image.asset(
+                            child: AppImage(
                               'assets/images/img_profile_light.png',
                               height: getH * 0.5,
                               opacity: const AlwaysStoppedAnimation(0.8),

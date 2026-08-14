@@ -19,7 +19,7 @@ class ProjectModel {
     return [
       ProjectModel(
         label: 'PT Andalan Solusi Cemerlang',
-        image: ['img_a1_d.jpg', 'img_pa_l.jpg'],
+        image: ['img_a1_d.jpg', 'img_a_1.jpg'],
         app: 'Absensiku',
         url:
             'https://play.google.com/store/apps/details?id=com.asc.absensiku',

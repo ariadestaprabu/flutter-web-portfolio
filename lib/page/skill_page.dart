@@ -1,6 +1,7 @@
 import 'package:ariadesta/animation/animation.dart';
 import 'package:ariadesta/model/model.dart';
 import 'package:ariadesta/services/language_service.dart';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/widget/section_navbar.dart';
 import 'package:ariadesta/widget/section_drawer.dart';
 import 'package:flutter/material.dart';
@@ -48,7 +49,7 @@ class SkillPage extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Image.asset(
+                      AppImage(
                         'assets/icons/${skill.imgUrl}',
                         height: 48,
                         fit: BoxFit.contain,

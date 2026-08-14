@@ -1,5 +1,6 @@
 import 'package:ariadesta/model/model.dart';
 import 'package:ariadesta/services/language_service.dart';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
@@ -91,7 +92,9 @@ class _SectionSkillState extends State<SectionSkill> {
                   right: ResposiveLayout.isSmallScreen(context) ? 20 : 60,
                   child: Container(
                       padding: const EdgeInsets.all(3),
-                      decoration: BoxDecoration(color: Theme.of(context).disabledColor.withValues(alpha: 0.1),borderRadius: BorderRadius.circular(8)),
+                      decoration: BoxDecoration(
+                          color: Theme.of(context).disabledColor.withValues(alpha: 0.1),
+                          borderRadius: BorderRadius.circular(8)),
                       child: Icon(
                         Icons.zoom_out_map_rounded,
                         size: ResposiveLayout.isSmallScreen(context) ? 14 : 20,
@@ -115,7 +118,7 @@ class _SectionSkillState extends State<SectionSkill> {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          Image.asset(
+          AppImage(
             'assets/icons/$icUrl',
             width: MediaQuery.of(context).size.height * (ResposiveLayout.isSmallScreen(context) ? 0.05 : 0.07),
             fit: BoxFit.fitWidth,

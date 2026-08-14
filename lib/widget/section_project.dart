@@ -1,5 +1,6 @@
 import 'package:ariadesta/model/model.dart';
 import 'package:ariadesta/services/language_service.dart';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/shared_method.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
@@ -161,7 +162,7 @@ class _SectionProjectState extends State<SectionProject> {
         children: [
           ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
+              child: AppImage(
                 'assets/images/${data.image.first}',
                 opacity: const AlwaysStoppedAnimation(0.9),
                 fit: BoxFit.fitWidth,
@@ -263,7 +264,7 @@ class _SectionProjectState extends State<SectionProject> {
         children: [
           ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
+              child: AppImage(
                 'assets/images/${data.image.first}',
                 width: MediaQuery.of(context).size.width * 0.2,
                 opacity: const AlwaysStoppedAnimation(0.9),
@@ -273,7 +274,8 @@ class _SectionProjectState extends State<SectionProject> {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(top: 10, left: 20),
-              child: Column(
+              child: SingleChildScrollView(
+                child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -324,6 +326,7 @@ class _SectionProjectState extends State<SectionProject> {
                   // const Spacer(),
                   
                 ],
+              ),
               ),
             ),
           ),

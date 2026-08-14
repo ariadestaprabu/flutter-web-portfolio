@@ -1,5 +1,6 @@
 import 'package:ariadesta/animation/animation.dart';
 import 'package:ariadesta/page/image_viewer.dart';
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/widget/section_navbar.dart';
 import 'package:ariadesta/widget/section_drawer.dart';
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class LatestPage extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           child: SizedBox(
                             width: imageWidth,
-                            child: Image.asset(
+                            child: AppImage(
                               'assets/$imagePrefix/$imagePrefix${index + 1}.$imageExt',
                               fit: BoxFit.fitWidth,
                             ),

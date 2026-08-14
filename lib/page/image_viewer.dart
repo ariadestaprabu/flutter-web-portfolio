@@ -1,3 +1,4 @@
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -86,7 +87,7 @@ class _ImageViewerState extends State<ImageViewer> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 20.0),
                       child: Center(
-                        child: Image.asset(
+                        child: AppImage(
                           widget.imagePathBuilder(index),
                           fit: BoxFit.contain,
                         ),

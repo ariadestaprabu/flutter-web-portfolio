@@ -1,3 +1,4 @@
+import 'package:ariadesta/shared/app_image.dart';
 import 'package:ariadesta/shared/translations.dart';
 import 'package:ariadesta/widget/responsive_layout.dart';
 import 'package:flutter/material.dart';
@@ -76,7 +77,7 @@ class SectionAbout extends StatelessWidget {
                         color: Theme.of(context).colorScheme.secondary,
                         shape: BoxShape.circle,
                       ),
-                      child: Image.asset(
+                      child: AppImage(
                         'assets/logo/logo.webp',
                         fit: BoxFit.fitWidth,
                         color: Theme.of(context).colorScheme.onSecondary,
