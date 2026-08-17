@@ -60,7 +60,7 @@ class _ShimmerPlaceholderState extends State<_ShimmerPlaceholder>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1500),
+    duration: const Duration(milliseconds: 2000),
   )..repeat();
 
   @override
@@ -72,40 +72,42 @@ class _ShimmerPlaceholderState extends State<_ShimmerPlaceholder>
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final base = scheme.shadow.withValues(alpha: 0.2);
+    final highlight = scheme.shadow.withValues(alpha: 0.5);
     return LayoutBuilder(
       builder: (context, constraints) {
         final unboundedH = constraints.maxHeight == double.infinity;
         final unboundedW = constraints.maxWidth == double.infinity;
+        final w =
+            widget.width ?? (unboundedW ? (widget.height ?? 240) : constraints.maxWidth);
+        final h = widget.height ??
+            (unboundedH ? (widget.width ?? 240) : constraints.maxHeight);
         return Container(
-          width: widget.width ?? (unboundedW ? (widget.height ?? 240) : null),
-          height: widget.height ?? (unboundedH ? (widget.width ?? 240) : null),
+          width: w,
+          height: h,
           decoration: BoxDecoration(
-            color: scheme.primary.withValues(alpha: 0.2),
+            color: base,
             borderRadius: BorderRadius.circular(10),
           ),
           clipBehavior: Clip.antiAlias,
           child: AnimatedBuilder(
             animation: _controller,
             builder: (context, child) {
-              final t = _controller.value;
-              return ShaderMask(
-                blendMode: BlendMode.srcOut,
-                shaderCallback: (bounds) => LinearGradient(
-                  begin: Alignment.topLeft,
-                  // begin: Alignment(-1.5 + 3 * t, 0),
-                  // end: Alignment(-0.5 + 3 * t, 0),
-                  end: Alignment.bottomRight,
-                  colors: [
-                    scheme.primary.withValues(alpha: 0.2),
-                    Colors.transparent,
-                    Colors.transparent,
-                  ],
-                  stops: const [0.1, 0.5, 0.7],
-                ).createShader(bounds),
-                child: child,
+              return Transform.translate(
+                offset: Offset(-w + _controller.value * w, 0),
+                child: SizedBox(
+                  width: w * 2,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [base, highlight, base, highlight, base],
+                        stops: const [0.0, 0.25, 0.5, 0.75, 1.0],
+                      ),
+                    ),
+                  ),
+                ),
               );
             },
-            child: const SizedBox.expand(),
           ),
         );
       },
