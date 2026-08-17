@@ -131,8 +131,8 @@ class SectionHero extends StatelessWidget {
             ),
           )
         : Container(
-            padding: EdgeInsets.all(getW * 0.01),
-            margin: EdgeInsets.symmetric(vertical: getH * 0.14, horizontal: getW * 0.03),
+            padding: EdgeInsets.symmetric( horizontal:getW * 0.01),
+            margin: EdgeInsets.symmetric(vertical: getH * 0.1, horizontal: getW * 0.03),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               gradient: LinearGradient(

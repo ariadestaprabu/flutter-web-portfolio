@@ -89,18 +89,18 @@ class _ShimmerPlaceholderState extends State<_ShimmerPlaceholder>
             builder: (context, child) {
               final t = _controller.value;
               return ShaderMask(
-                blendMode: BlendMode.srcATop,
+                blendMode: BlendMode.srcOut,
                 shaderCallback: (bounds) => LinearGradient(
-                  begin: Alignment(-1.5 + 3 * t, 0),
+                  begin: Alignment.topLeft,
                   // begin: Alignment(-1.5 + 3 * t, 0),
                   // end: Alignment(-0.5 + 3 * t, 0),
-                  end: Alignment(-0.5 + 3 * t, 0),
+                  end: Alignment.bottomRight,
                   colors: [
-                    Colors.transparent,
-                    Colors.transparent,
                     scheme.primary.withValues(alpha: 0.2),
+                    Colors.transparent,
+                    Colors.transparent,
                   ],
-                  stops: const [0.3, 0.5, 0.7],
+                  stops: const [0.1, 0.5, 0.7],
                 ).createShader(bounds),
                 child: child,
               );

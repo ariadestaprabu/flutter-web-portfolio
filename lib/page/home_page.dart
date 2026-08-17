@@ -73,16 +73,11 @@ class _MyHomePageState extends State<MyHomePage> {
                     key: sectionKeyHero,
                   ),
                   linearSolid(50),
-                  Column(
-                    key: sectionKeyAbout,
-                    children: [
-                      const SectionAbout(),
-                      linearSolid(50),
-                      SectionSkill(
-                        onTap: () => _openSubPage(const SkillPage()),
-                      ),
-                    ],
+                  SectionSkill(
+                    onTap: () => _openSubPage(const SkillPage()),
                   ),
+                  linearSolid(50),
+                  const SectionAbout(),
                   linearSolid(50),
                   SectionMyLatestProject(
                     key: sectionKeyLatest,

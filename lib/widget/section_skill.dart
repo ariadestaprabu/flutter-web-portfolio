@@ -58,16 +58,10 @@ class _SectionSkillState extends State<SectionSkill> {
         SizedBox(
           height: getH * 0.03,
         ),
-        Text(
-          AppTranslations.of(context, 'section_skills'),
-          style: ResposiveLayout.isSmallScreen(context)
-              ? Theme.of(context).textTheme.titleLarge!.copyWith(color: Theme.of(context).colorScheme.primary)
-              : Theme.of(context).textTheme.displayMedium!.copyWith(color: Theme.of(context).colorScheme.primary),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: ResposiveLayout.isSmallScreen(context) ? 40 : 100),
+          child: Text(AppTranslations.of(context, 'skills_subtitle'),textAlign: TextAlign.center,),
         ),
-        SizedBox(
-          height: getH * 0.03,
-        ),
-        Text(AppTranslations.of(context, 'skills_subtitle')),
         InkWell(
           onTap: () => widget.onTap?.call(),
           borderRadius: BorderRadius.circular(12),
